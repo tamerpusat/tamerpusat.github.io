@@ -248,6 +248,7 @@ p { color: var(--muted); }
 .lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; padding: 0.32rem 0.62rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; transition: color 200ms var(--ease), border-color 200ms var(--ease), background 200ms var(--ease); }
 .lang-toggle::after { display: none !important; }
 .lang-toggle:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+.lang-toggle--mobile { display: none; }
 
 .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 250ms var(--ease), opacity 250ms ease; }
@@ -477,8 +478,8 @@ p { color: var(--muted); }
 
 /* Beyond-the-code gallery (masonry) */
 .about-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.4rem; }
-.about-gallery figure { margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
-.about-gallery figure.wide { grid-column: span 2; aspect-ratio: auto; }
+.about-gallery figure { margin: 0; min-width: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.about-gallery figure.wide { grid-column: span 2; aspect-ratio: 1.62; }
 .about-gallery img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 700ms var(--ease), filter 400ms ease; filter: saturate(0.95); }
 .about-gallery figure:hover img { transform: scale(1.05); filter: saturate(1.05); }
 @media (max-width: 900px) { .about-gallery { grid-template-columns: repeat(2, 1fr); } .about-gallery figure.wide { grid-column: span 1; aspect-ratio: 4 / 5; } }
@@ -597,6 +598,8 @@ p { color: var(--muted); }
   .nav { width: min(560px, 92vw); justify-content: space-between; border-radius: 20px; padding: 0.6rem 0.7rem 0.6rem 1.3rem; }
   .nav.shrunk { padding: 0.5rem 0.6rem 0.5rem 1.2rem; }
   .nav-toggle { display: flex; }
+  .lang-toggle--mobile { display: inline-flex; margin-left: auto; margin-right: 0.35rem; }
+  .nav-links .lang-li { display: none; }
   .nav-links {
     position: absolute; top: calc(100% + 8px); left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0.15rem; padding: 0.5rem;
