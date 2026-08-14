@@ -178,3 +178,29 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 
 /* ---------- Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// Scroll-cue chaining: each cue advances to the next cue (landed near the viewport bottom)
+(function () {
+  function initCueChain() {
+    var cues = Array.prototype.slice.call(
+      document.querySelectorAll(".scroll-hint, .scroll-next")
+    );
+    cues.forEach(function (cue, i) {
+      cue.addEventListener("click", function (e) {
+        e.preventDefault();
+        var next = cues[i + 1];
+        if (next) {
+          next.scrollIntoView({ behavior: "smooth", block: "end" });
+        } else {
+          var href = cue.getAttribute("href");
+          var el = href && href.charAt(0) === "#" ? document.querySelector(href) : null;
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", initCueChain);
+  else initCueChain();
+})();

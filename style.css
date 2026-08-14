@@ -367,6 +367,14 @@ p { color: var(--muted); }
 }
 .scroll-hint:hover { color: var(--text); }
 @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+.scroll-next {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  width: max-content; margin: 2.2rem auto 0; scroll-margin-bottom: 30px;
+  color: var(--muted-2); text-decoration: none; opacity: 0.5; font-size: 0.72rem;
+  animation: bob2 2.4s ease-in-out infinite; transition: color 200ms, opacity 200ms;
+}
+.scroll-next:hover { color: var(--text); opacity: 1; }
+@keyframes bob2 { 50% { transform: translateY(6px); } }
 
 /* ============================================================
    Sections
@@ -569,7 +577,7 @@ p { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .orb, .photo-glow, .scroll-hint, .status-dot, .intro-lines .cursor { animation: none !important; }
+  .orb, .photo-glow, .scroll-hint, .scroll-next, .status-dot, .intro-lines .cursor { animation: none !important; }
   .hero-bg { transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
