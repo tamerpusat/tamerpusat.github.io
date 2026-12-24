@@ -29,7 +29,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script>
+    // Before the first paint, so that the intro does not flash when it has already been seen
+    try { if (sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
+  </script>
 
   <script type="application/ld+json">
   {
@@ -80,6 +84,7 @@
         <li><a href="#projects" data-nav>Projects</a></li>
         <li><a href="#experience" data-nav>Experience</a></li>
         <li><a class="nav-cta" href="#contact" data-nav>Contact</a></li>
+        <li class="term-li"><button class="term-open mono" id="termOpen" type="button" aria-label="Open the terminal" title="Terminal (Ctrl+K)">&gt;_</button></li>
         <li class="lang-li"><a class="lang-toggle mono" href="tr.html" aria-label="Türkçe">TR</a></li>
       </ul>
     </nav>
@@ -173,6 +178,26 @@
             </li>
           </ol>
         </aside>
+      </div>
+      <div class="container">
+        <div class="pipeline reveal" id="pipeline" data-idle="Waiting for a request" data-ok="201 Created · saved" data-bad="400 Bad Request · handler never ran">
+          <div class="pipeline-head">
+            <h3>What one request goes through</h3>
+            <div class="pipeline-actions">
+              <button class="pill-btn" type="button" data-request="valid">Valid request</button>
+              <button class="pill-btn" type="button" data-request="broken">Broken request</button>
+            </div>
+          </div>
+          <ol class="pipeline-track">
+            <li data-log="POST /api/orders"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">API</span><span class="pipeline-sub mono">REST endpoint</span></li>
+            <li data-log="every rule passed" data-fail="quantity must be greater than 0"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Validation</span><span class="pipeline-sub mono">FluentValidation</span></li>
+            <li data-log="BEGIN"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Transaction</span><span class="pipeline-sub mono">Pipeline behavior</span></li>
+            <li data-log="CreateOrderHandler"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Handler</span><span class="pipeline-sub mono">MediatR</span></li>
+            <li data-log="INSERT INTO orders …"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">PostgreSQL</span><span class="pipeline-sub mono">Dapper</span></li>
+          </ol>
+          <p class="pipeline-log mono" aria-hidden="true">Waiting for a request</p>
+          <p class="sr-only" role="status"></p>
+        </div>
       </div>
     <a class="scroll-next mono" href="#stack" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
@@ -270,7 +295,7 @@
         <h2 id="projects-h" class="reveal">Selected work.</h2>
         <div class="project-grid spotlight-grid" id="projectGrid">
 
-          <article class="project-card spot reveal">
+          <article class="project-card spot reveal" data-tech="MediatR">
             <div class="project-media project-media--code" aria-hidden="true">
               <pre><code><span class="mut"># renewing legacy screens</span>
 <span class="del">- legacy/*.php</span>
@@ -288,7 +313,18 @@
                 <li>.NET</li><li>Docker</li><li>C#</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT R&amp;D · private repository</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>PHP screens</li><li>.NET</li><li>CQRS · MediatR</li><li>New interface</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Problem</dt><dd>The KODSIS CRM runs on a legacy PHP codebase, and its modules and screens had to move to an architecture that is easier to maintain.</dd></div>
+                <div><dt class="mono">My part</dt><dd>I take part in the analysis, development and modernization: moving modules to .NET and rebuilding their screens.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>Clean Architecture with commands and queries handled through MediatR, developed in Docker-based environments. The interfaces are written in HTML, CSS and JavaScript.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -309,7 +345,18 @@
                 <li>.NET</li><li>C#</li><li>REST</li><li>PostgreSQL</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT R&amp;D · private repository</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Platforms</li><li>Kubernetes apps</li><li>Virtual machines</li><li>One inventory</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Problem</dt><dd>The department’s platforms, Kubernetes applications and virtual machines had to be visible from a single place.</dd></div>
+                <div><dt class="mono">My part</dt><dd>I carried out the analysis: I defined the needs for centralized log management and monitoring, and established the technical requirements.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>An internal inventory and monitoring platform on .NET with a REST API and PostgreSQL.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -329,7 +376,18 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <li>Java</li><li>Maven</li><li>Cucumber</li><li>Selenium</li><li>TestNG</li><li>Rest Assured</li><li>PostgreSQL</li><li>.NET</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT R&amp;D · private repository</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Cucumber scenario</li><li>Selenium · Rest Assured</li><li>.NET service</li><li>Test data in PostgreSQL</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Problem</dt><dd>Services that were moved to .NET had to be proven to work, endpoint by endpoint, with realistic data.</dd></div>
+                <div><dt class="mono">My part</dt><dd>I wrote the end-to-end scenarios in Java, and built the companion .NET services that generate and manage the test data.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>Cucumber and TestNG run the scenarios, Selenium and Rest Assured check screens, requests and responses. The data services follow the same Clean Architecture, CQRS and Result pattern as the services under test.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -349,10 +407,21 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <li>C#</li><li>.NET</li><li>Windows Forms</li><li>SNMP</li>
               </ul>
               <p class="project-meta mono">Havelsan R&amp;D · private repository</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Camera on Ethernet</li><li>Subnet scan</li><li>SNMP</li><li>Windows Forms list</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Problem</dt><dd>Finding out which IP cameras are on a local network, and what they are, without looking them up one by one.</dd></div>
+                <div><dt class="mono">My part</dt><dd>I built the application during my R&amp;D internship, after researching SNMP protocols with the team.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>A C# desktop application that scans the subnet and reads the IP, name and model of each camera over SNMP. Wireshark and MIB Browser were used to study the traffic.</dd></div>
+              </dl>
+            </template>
           </article>
 
-          <article class="project-card spot reveal">
+          <article class="project-card spot reveal" data-tech="Git">
             <div class="project-media project-media--code" aria-hidden="true">
               <pre><code><span class="mut">$ npm run build</span>
 <span class="add">✓ compiled — 0 errors</span>
@@ -368,10 +437,21 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <ul class="badges" aria-label="Technologies">
                 <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
               </ul>
-              <a class="project-link" href="https://github.com/tamerpusat/tamerpusat.github.io" target="_blank" rel="noopener">
-                View on GitHub <span class="arrow" aria-hidden="true">→</span>
-              </a>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="project-link" href="https://github.com/tamerpusat/tamerpusat.github.io" target="_blank" rel="noopener">
+                  View on GitHub <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>HTML · CSS · JavaScript</li><li>git push</li><li>GitHub Pages</li><li>tamerpusat.com</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Problem</dt><dd>A place of my own that shows how I work, in Turkish and English.</dd></div>
+                <div><dt class="mono">My part</dt><dd>Design, text and code are all mine.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>Plain HTML, CSS and JavaScript without any framework or library. The terminal, the request animation and this window are part of it. Try <kbd class="mono">Ctrl K</kbd>.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -389,10 +469,21 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <ul class="badges" aria-label="Technologies">
                 <li>Java</li><li>Swing</li><li>SQL</li>
               </ul>
-              <a class="project-link" href="https://github.com/tamerpusat/Online-Cargo-Project" target="_blank" rel="noopener">
-                View on GitHub <span class="arrow" aria-hidden="true">→</span>
-              </a>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="project-link" href="https://github.com/tamerpusat/Online-Cargo-Project" target="_blank" rel="noopener">
+                  View on GitHub <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Swing panels</li><li>JDBC</li><li>SQLite</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Problem</dt><dd>Customers and administrators needed one application to create, track and manage shipments.</dd></div>
+                <div><dt class="mono">My part</dt><dd>I developed it as a desktop application with separate panels for users and administrators.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>Java Swing for the interface and SQL through JDBC for the data. Users and administrators chat live over a Java socket connection with data streams.</dd></div>
+              </dl>
+            </template>
           </article>
 
         </div>
@@ -491,14 +582,17 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
           or simply want to discuss technology — I'd love to hear from you.
         </p>
         <div class="contact-grid spotlight-grid" id="contactGrid">
-          <a class="contact-card spot reveal" href="mailto:contact@tamerpusat.com">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-            </span>
-            <h3>Send Email</h3>
-            <p>Let's talk.</p>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+          <div class="contact-cell reveal">
+            <a class="contact-card spot" href="mailto:contact@tamerpusat.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              </span>
+              <h3>Send Email</h3>
+              <p>Let's talk.</p>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Copied ✓" aria-label="Copy the email address">contact@tamerpusat.com</button>
+          </div>
           <a class="contact-card spot reveal" href="https://www.linkedin.com/in/tamerpusat/" target="_blank" rel="noopener">
             <span class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.1h4.56V23H.22V8.1zM8.34 8.1h4.37v2.03h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v8.23h-4.55v-7.3c0-1.74-.03-3.98-2.42-3.98-2.43 0-2.8 1.9-2.8 3.86V23H8.34V8.1z"/></svg>
@@ -528,7 +622,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
       <p class="footer-by reveal">Designed &amp; developed by <strong>Tamer Pusat</strong></p>
       <p class="footer-note reveal">Built with a passion for clean code, thoughtful architecture, and great user experiences.</p>
 
-      <div class="footer-terminal reveal" role="img" aria-label="Terminal running whoami — output: Full-Stack Developer, Backend and API Developer, Continuous Learner">
+      <div class="footer-terminal reveal" id="footerTerminal" role="group" aria-label="Interactive terminal">
         <div class="term-bar"><span></span><span></span><span></span><p class="mono">bash</p></div>
         <pre class="mono"><code><span class="prompt">tamer@portfolio:~$</span> whoami
 
@@ -543,6 +637,8 @@ Continuous Learner
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script src="interactive.js?v=1"></script>
+  <script src="terminal.js?v=1"></script>
 </body>
 </html>

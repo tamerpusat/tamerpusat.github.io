@@ -28,11 +28,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
   document.body.style.overflow = "hidden";
 
   const lines = [
-    { text: "> Initializing portfolio...", pause: 260 },
-    { text: "Loading projects...", pause: 200 },
-    { text: "Loading experience...", pause: 200 },
-    { text: "Loading skills...", pause: 200 },
-    { text: "Ready ✓", pass: true, pause: 300 },
+    { text: "> Initializing portfolio...", pause: 60 },
+    { text: "Loading projects...", pause: 50 },
+    { text: "Loading experience...", pause: 50 },
+    { text: "Loading skills...", pause: 50 },
+    { text: "Ready ✓", pass: true, pause: 120 },
   ];
 
   let committed = "";
@@ -44,12 +44,13 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
     (out.innerHTML = committed + typed + '<span class="cursor"></span>');
 
   function step() {
-    if (li >= lines.length) { timer = setTimeout(end, 550); return; }
+    if (li >= lines.length) { timer = setTimeout(end, 250); return; }
     const line = lines[li];
     if (ci <= line.text.length) {
       render(line.text.slice(0, ci));
-      ci++;
-      timer = setTimeout(step, 26);
+      // Two letters at a time: the whole intro takes about a second and a half
+      ci = ci === line.text.length ? ci + 1 : Math.min(ci + 2, line.text.length);
+      timer = setTimeout(step, 12);
     } else {
       const html = line.pass ? '<span class="pass">' + line.text + "</span>" : line.text;
       committed += html + "\n";
@@ -67,7 +68,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
   overlay.addEventListener("click", end, { once: true });
   window.addEventListener("keydown", end, { once: true });
-  timer = setTimeout(step, 350);
+  timer = setTimeout(step, 100);
 })();
 
 /* ---------- Scroll progress + navbar shrink ---------- */

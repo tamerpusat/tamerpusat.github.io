@@ -29,7 +29,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script>
+    // Before the first paint, so that the intro does not flash when it has already been seen
+    try { if (sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
+  </script>
 
   <script type="application/ld+json">
   {
@@ -80,6 +84,7 @@
         <li><a href="#projects" data-nav>Projeler</a></li>
         <li><a href="#experience" data-nav>Deneyim</a></li>
         <li><a class="nav-cta" href="#contact" data-nav>İletişim</a></li>
+        <li class="term-li"><button class="term-open mono" id="termOpen" type="button" aria-label="Terminali aç" title="Terminal (Ctrl+K)">&gt;_</button></li>
         <li class="lang-li"><a class="lang-toggle mono" href="index.html" aria-label="English">EN</a></li>
       </ul>
     </nav>
@@ -172,6 +177,26 @@
             </li>
           </ol>
         </aside>
+      </div>
+      <div class="container">
+        <div class="pipeline reveal" id="pipeline" data-idle="İstek bekleniyor" data-ok="201 Created · kaydedildi" data-bad="400 Bad Request · handler çalışmadı">
+          <div class="pipeline-head">
+            <h3>Bir istek hangi yoldan geçer?</h3>
+            <div class="pipeline-actions">
+              <button class="pill-btn" type="button" data-request="valid">Geçerli istek</button>
+              <button class="pill-btn" type="button" data-request="broken">Hatalı istek</button>
+            </div>
+          </div>
+          <ol class="pipeline-track">
+            <li data-log="POST /api/orders"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">API</span><span class="pipeline-sub mono">REST endpoint</span></li>
+            <li data-log="tüm kurallar geçti" data-fail="quantity 0’dan büyük olmalı"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Validation</span><span class="pipeline-sub mono">FluentValidation</span></li>
+            <li data-log="BEGIN"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Transaction</span><span class="pipeline-sub mono">Pipeline behavior</span></li>
+            <li data-log="CreateOrderHandler"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Handler</span><span class="pipeline-sub mono">MediatR</span></li>
+            <li data-log="INSERT INTO orders …"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">PostgreSQL</span><span class="pipeline-sub mono">Dapper</span></li>
+          </ol>
+          <p class="pipeline-log mono" aria-hidden="true">İstek bekleniyor</p>
+          <p class="sr-only" role="status"></p>
+        </div>
       </div>
     <a class="scroll-next mono" href="#stack" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
@@ -269,7 +294,7 @@
         <h2 id="projects-h" class="reveal">Öne çıkanlar.</h2>
         <div class="project-grid spotlight-grid" id="projectGrid">
 
-          <article class="project-card spot reveal">
+          <article class="project-card spot reveal" data-tech="MediatR">
             <div class="project-media project-media--code" aria-hidden="true">
               <pre><code><span class="mut"># renewing legacy screens</span>
 <span class="del">- legacy/*.php</span>
@@ -287,7 +312,18 @@
                 <li>.NET</li><li>Docker</li><li>C#</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT AR-GE · özel repo</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Detaylar <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>PHP ekranları</li><li>.NET</li><li>CQRS · MediatR</li><li>Yeni arayüz</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Sorun</dt><dd>KODSIS CRM eski bir PHP kod tabanında çalışıyor; modül ve ekranlarının bakımı daha kolay bir mimariye taşınması gerekiyordu.</dd></div>
+                <div><dt class="mono">Benim payım</dt><dd>Analiz, geliştirme ve modernizasyon süreçlerinde yer alıyorum: modülleri .NET’e taşıyor, ekranlarını yeniden geliştiriyorum.</dd></div>
+                <div><dt class="mono">Nasıl yapıldı</dt><dd>Komut ve sorguların MediatR üzerinden işlendiği Clean Architecture; geliştirme Docker tabanlı ortamlarda yapılıyor. Arayüzler HTML, CSS ve JavaScript ile yazılıyor.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -308,7 +344,18 @@
                 <li>.NET</li><li>C#</li><li>REST</li><li>PostgreSQL</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT AR-GE · özel repo</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Detaylar <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Platformlar</li><li>Kubernetes uygulamaları</li><li>Sanal makineler</li><li>Tek envanter</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Sorun</dt><dd>Departmanın platformlarının, Kubernetes uygulamalarının ve sanal makinelerinin tek yerden görünmesi gerekiyordu.</dd></div>
+                <div><dt class="mono">Benim payım</dt><dd>Analizi ben yürüttüm: merkezi log yönetimi ve izleme ihtiyaçlarını belirledim, teknik gereksinimleri oluşturdum.</dd></div>
+                <div><dt class="mono">Nasıl yapıldı</dt><dd>.NET üzerinde, REST API ve PostgreSQL kullanan dahili bir envanter ve izleme platformu.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -328,7 +375,18 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <li>Java</li><li>Maven</li><li>Cucumber</li><li>Selenium</li><li>TestNG</li><li>Rest Assured</li><li>PostgreSQL</li><li>.NET</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT AR-GE · özel repo</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Detaylar <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Cucumber senaryosu</li><li>Selenium · Rest Assured</li><li>.NET servisi</li><li>PostgreSQL’de test verisi</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Sorun</dt><dd>.NET’e taşınan servislerin gerçekçi verilerle, endpoint endpoint doğrulanması gerekiyordu.</dd></div>
+                <div><dt class="mono">Benim payım</dt><dd>Uçtan uca senaryoları Java ile yazdım; test verisini üreten ve yöneten yardımcı .NET servislerini geliştirdim.</dd></div>
+                <div><dt class="mono">Nasıl yapıldı</dt><dd>Senaryoları Cucumber ve TestNG çalıştırıyor; ekranları, istekleri ve yanıtları Selenium ile Rest Assured doğruluyor. Veri servisleri, test edilen servislerle aynı Clean Architecture, CQRS ve Result pattern tasarımını izliyor.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -348,10 +406,21 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <li>C#</li><li>.NET</li><li>Windows Forms</li><li>SNMP</li>
               </ul>
               <p class="project-meta mono">HAVELSAN AR-GE · özel repo</p>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Detaylar <span class="arrow" aria-hidden="true">→</span></button>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Ethernet’teki kamera</li><li>Ağ taraması</li><li>SNMP</li><li>Windows Forms listesi</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Sorun</dt><dd>Yerel ağdaki IP kameraların hangileri olduğunu tek tek aramadan öğrenmek.</dd></div>
+                <div><dt class="mono">Benim payım</dt><dd>Uygulamayı AR-GE stajımda, ekiple SNMP protokollerini araştırdıktan sonra geliştirdim.</dd></div>
+                <div><dt class="mono">Nasıl yapıldı</dt><dd>Yerel ağı tarayan ve her kameranın IP, ad ve model bilgisini SNMP ile okuyan bir C# masaüstü uygulaması. Trafiği incelemek için Wireshark ve MIB Browser kullanıldı.</dd></div>
+              </dl>
+            </template>
           </article>
 
-          <article class="project-card spot reveal">
+          <article class="project-card spot reveal" data-tech="Git">
             <div class="project-media project-media--code" aria-hidden="true">
               <pre><code><span class="mut">$ npm run build</span>
 <span class="add">✓ compiled — 0 errors</span>
@@ -367,10 +436,21 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <ul class="badges" aria-label="Technologies">
                 <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
               </ul>
-              <a class="project-link" href="https://github.com/tamerpusat/tamerpusat.github.io" target="_blank" rel="noopener">
-                GitHub’da Gör <span class="arrow" aria-hidden="true">→</span>
-              </a>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Detaylar <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="project-link" href="https://github.com/tamerpusat/tamerpusat.github.io" target="_blank" rel="noopener">
+                  GitHub’da Gör <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>HTML · CSS · JavaScript</li><li>git push</li><li>GitHub Pages</li><li>tamerpusat.com</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Sorun</dt><dd>Nasıl çalıştığımı Türkçe ve İngilizce gösteren, bana ait bir yer.</dd></div>
+                <div><dt class="mono">Benim payım</dt><dd>Tasarım, metinler ve kod bana ait.</dd></div>
+                <div><dt class="mono">Nasıl yapıldı</dt><dd>Framework ya da kütüphane olmadan, yalın HTML, CSS ve JavaScript. Terminal, istek animasyonu ve bu pencere de sitenin parçası. <kbd class="mono">Ctrl K</kbd> ile deneyin.</dd></div>
+              </dl>
+            </template>
           </article>
 
           <article class="project-card spot reveal">
@@ -388,10 +468,21 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <ul class="badges" aria-label="Technologies">
                 <li>Java</li><li>Swing</li><li>SQL</li>
               </ul>
-              <a class="project-link" href="https://github.com/tamerpusat/Online-Cargo-Project" target="_blank" rel="noopener">
-                GitHub’da Gör <span class="arrow" aria-hidden="true">→</span>
-              </a>
+              <div class="project-actions">
+                <button class="project-link project-open" type="button">Detaylar <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="project-link" href="https://github.com/tamerpusat/Online-Cargo-Project" target="_blank" rel="noopener">
+                  GitHub’da Gör <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
+            <template class="project-detail">
+              <ol class="detail-flow mono"><li>Swing panelleri</li><li>JDBC</li><li>SQLite</li></ol>
+              <dl class="detail-facts">
+                <div><dt class="mono">Sorun</dt><dd>Müşterilerin ve yöneticilerin gönderileri tek uygulamadan oluşturup takip etmesi ve yönetmesi gerekiyordu.</dd></div>
+                <div><dt class="mono">Benim payım</dt><dd>Kullanıcı ve yönetici için ayrı panelleri olan bir masaüstü uygulaması olarak geliştirdim.</dd></div>
+                <div><dt class="mono">Nasıl yapıldı</dt><dd>Arayüz Java Swing ile, veri erişimi JDBC üzerinden SQL ile yazıldı. Kullanıcı ve yönetici, Java veri akışları kullanan bir soket bağlantısıyla canlı yazışıyor.</dd></div>
+              </dl>
+            </template>
           </article>
 
         </div>
@@ -491,14 +582,17 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
           Full-Stack geliştirme, backend çözümleri ve API geliştirme konularında yeni projeler, iş birlikleri ve kariyer fırsatlarına her zaman açığım. İster bir fikir üzerinde konuşmak, ister ekibinize katkı sağlayacak bir geliştirici arıyor olun, benimle iletişime geçebilirsiniz.
         </p>
         <div class="contact-grid spotlight-grid" id="contactGrid">
-          <a class="contact-card spot reveal" href="mailto:contact@tamerpusat.com">
-            <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-            </span>
-            <h3>E-posta Gönder</h3>
-            <p>Konuşalım.</p>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+          <div class="contact-cell reveal">
+            <a class="contact-card spot" href="mailto:contact@tamerpusat.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              </span>
+              <h3>E-posta Gönder</h3>
+              <p>Konuşalım.</p>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Kopyalandı ✓" aria-label="E-posta adresini kopyala">contact@tamerpusat.com</button>
+          </div>
           <a class="contact-card spot reveal" href="https://www.linkedin.com/in/tamerpusat/" target="_blank" rel="noopener">
             <span class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.1h4.56V23H.22V8.1zM8.34 8.1h4.37v2.03h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v8.23h-4.55v-7.3c0-1.74-.03-3.98-2.42-3.98-2.43 0-2.8 1.9-2.8 3.86V23H8.34V8.1z"/></svg>
@@ -528,7 +622,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
       <p class="footer-by reveal">Tasarlayan &amp; geliştiren: <strong>Tamer Pusat</strong></p>
       <p class="footer-note reveal">Temiz kod, özenli mimari ve iyi kullanıcı deneyimi için geliştirildi.</p>
 
-      <div class="footer-terminal reveal" role="img" aria-label="whoami çalıştıran terminal — çıktı: Full-Stack Developer, Backend ve API Geliştirici, Gelişime Açık">
+      <div class="footer-terminal reveal" id="footerTerminal" role="group" aria-label="Etkileşimli terminal">
         <div class="term-bar"><span></span><span></span><span></span><p class="mono">bash</p></div>
         <pre class="mono"><code><span class="prompt">tamer@portfolio:~$</span> whoami
 
@@ -543,6 +637,8 @@ Gelişime Açık
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script src="interactive.js?v=1"></script>
+  <script src="terminal.js?v=1"></script>
 </body>
 </html>
