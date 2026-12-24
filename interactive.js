@@ -2,7 +2,7 @@
 // Tamer Pusat — Portfolio
 // request pipeline · self-typing previews · stack filter
 // project details · photo viewer · copy email · language switch
-// Uses `reduceMotion` from script.js. Shares `site` with terminal.js.
+// Uses `reduceMotion` and `visit` from script.js. Shares `site` with terminal.js.
 // ============================================================
 
 const site = {
@@ -51,13 +51,13 @@ const site = {
       const index = sections.findLastIndex((s) => s.offsetTop <= y + 1);
       if (index < 0) return;
       const ratio = (y - sections[index].offsetTop) / sections[index].offsetHeight;
-      sessionStorage.setItem(key, JSON.stringify({ index, ratio }));
+      visit.set(key, JSON.stringify({ index, ratio }));
     })
   );
 
-  const saved = sessionStorage.getItem(key);
+  const saved = visit.get(key);
   if (!saved) return;
-  sessionStorage.removeItem(key);
+  visit.remove(key);
   const { index, ratio } = JSON.parse(saved);
   const section = sections[index];
   if (section) window.scrollTo({ top: section.offsetTop + ratio * section.offsetHeight, behavior: "instant" });

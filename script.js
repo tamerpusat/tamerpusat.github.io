@@ -6,6 +6,13 @@
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// What this visit remembers. Browsers that block cookies refuse it, and the site has to work there too.
+const visit = {
+  get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { sessionStorage.setItem(key, value); } catch {} },
+  remove(key) { try { sessionStorage.removeItem(key); } catch {} },
+};
+
 /* ---------- Intro terminal (typewriter) ---------- */
 (function intro() {
   const overlay = document.getElementById("intro");
@@ -14,13 +21,13 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
   const dismiss = () => {
     overlay.classList.add("done");
-    sessionStorage.setItem("introSeen", "1");
+    visit.set("introSeen", "1");
     document.body.style.overflow = "";
     setTimeout(() => overlay.remove(), 600);
   };
 
   // Skip for reduced motion or repeat visits in the same session
-  if (reduceMotion || sessionStorage.getItem("introSeen")) {
+  if (reduceMotion || visit.get("introSeen")) {
     overlay.remove();
     return;
   }
