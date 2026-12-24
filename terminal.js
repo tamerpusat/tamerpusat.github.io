@@ -24,7 +24,7 @@
         cv: "CV yeni sekmede açılıyor.",
         hire: "İzin verildi ✓  Hemen yazın:",
         denied: "Bunun için yetkiniz yok. Şunu deneyin:",
-        about: "ben kimim", projects: "projeler", open: "projenin detayları", stack: "kullandığım araçlar",
+        summary: "30 saniyelik özet", about: "ben kimim", projects: "projeler", open: "projenin detayları", stack: "kullandığım araçlar",
         experience: "nerede çalıştım", contact: "bana ulaşın", cvHelp: "CV'yi aç", lang: "switch to English",
         test: "siteyi test et", testing: "Testler başlıyor…", clear: "ekranı temizle", exit: "terminali kapat",
       }
@@ -40,13 +40,13 @@
         cv: "Opening the CV in a new tab.",
         hire: "Permission granted ✓  Write to:",
         denied: "You are not allowed to do that. Try:",
-        about: "who I am", projects: "what I have built", open: "details of a project", stack: "tools I build with",
+        summary: "me in 30 seconds", about: "who I am", projects: "what I have built", open: "details of a project", stack: "tools I build with",
         experience: "where I have worked", contact: "how to reach me", cvHelp: "open my CV", lang: "Türkçeye geç",
         test: "test this site", testing: "Starting the tests…", clear: "clear the screen", exit: "close the terminal",
       };
 
   const aliases = {
-    yardim: "help", "?": "help", ls: "projects", projeler: "projects", hakkimda: "about", whoami: "about",
+    yardim: "help", "?": "help", ls: "projects", projeler: "projects", ozet: "summary", hakkimda: "about", whoami: "about",
     teknolojiler: "stack", deneyim: "experience", iletisim: "contact", email: "contact", mail: "contact",
     temizle: "clear", cls: "clear", kapat: "exit", quit: "exit", ac: "open", testler: "test", tests: "test", dil: "lang", tr: "lang", en: "lang",
   };
@@ -92,11 +92,15 @@
     const commands = {
       help() {
         for (const [name, about] of [
-          ["about", text.about], ["projects", text.projects], ["stack", text.stack], ["experience", text.experience],
+          ["summary", text.summary], ["about", text.about], ["projects", text.projects], ["stack", text.stack], ["experience", text.experience],
           ["contact", text.contact], ["cv", text.cvHelp], ["test", text.test], ["lang", text.lang], ["clear", text.clear],
         ]) print(command(name), span(about));
         print(command("open 1"), span(text.open));
         if (modal) print(command("exit"), span(text.exit));
+      },
+      summary() {
+        modal?.close();
+        site.openSummary();
       },
       about() {
         print(span(textOf(document.querySelector(".footer-by strong")), "k"));

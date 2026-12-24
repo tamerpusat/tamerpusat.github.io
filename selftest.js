@@ -273,7 +273,7 @@
   if (!root) return;
   const list = root.querySelector(".runner-list");
   const stage = root.querySelector(".runner-screen");
-  const poster = root.querySelector(".runner-poster");
+  const body = root.querySelector(".runner-body");
   const cursor = root.querySelector(".runner-cursor");
   const address = root.querySelector(".runner-address");
   const clock = root.querySelector(".runner-time");
@@ -367,7 +367,10 @@
 
     root.classList.add("is-running");
     root.classList.remove("has-passed", "has-failed");
-    poster.hidden = true;
+    if (body.hidden) {
+      body.hidden = false;
+      root.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "instant" : "smooth" });
+    }
     result.textContent = "";
     stopButton.hidden = false;
     rows.forEach(({ details, steps, time }) => {

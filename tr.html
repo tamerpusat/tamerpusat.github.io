@@ -41,7 +41,8 @@
   <link rel="stylesheet" href="style.css?v=2" />
   <script>
     // Before the first paint, so that the intro does not flash when it has already been seen
-    try { if (window.name === "selftest" || sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
+    // (or when somebody follows a link straight to the summary)
+    try { if (window.name === "selftest" || /^#(ozet|summary)$/.test(location.hash) || sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
   </script>
 
   <script type="application/ld+json">
@@ -129,6 +130,7 @@
               CV İndir
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 19h16"/></svg>
             </a>
+            <button class="btn btn-text" type="button" data-summary>30 saniyelik özet</button>
           </div>
           <div class="socials reveal d-5">
             <a href="https://www.linkedin.com/in/tamerpusat/" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -190,33 +192,54 @@
       </div>
       <div class="container">
         <div class="pipeline reveal" id="pipeline">
-          <div class="pipeline-head">
-            <h3>Bir istek hangi yoldan geçer?</h3>
-            <div class="pipeline-actions">
-              <button class="pill-btn" type="button" data-request="valid">Geçerli istek</button>
-              <button class="pill-btn" type="button" data-request="invalid">Rastgele hata</button>
-            </div>
+          <div class="view-tabs">
+            <button type="button" data-view="request" aria-pressed="true">Tek istek</button>
+            <button type="button" data-view="race" aria-pressed="false">Aynı anda on istek</button>
           </div>
-          <ol class="pipeline-track">
-            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">API</button><span class="pipeline-sub mono">REST endpoint</span><span class="pipeline-state mono"></span></li>
-            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Validation</button><span class="pipeline-sub mono">FluentValidation</span><span class="pipeline-state mono"></span></li>
-            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Transaction</button><span class="pipeline-sub mono">Pipeline behavior</span><span class="pipeline-state mono"></span></li>
-            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Handler</button><span class="pipeline-sub mono">MediatR</span><span class="pipeline-state mono"></span></li>
-            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">PostgreSQL</button><span class="pipeline-sub mono">Dapper</span><span class="pipeline-state mono"></span></li>
-          </ol>
-          <p class="pipeline-hint">Kodunu görmek için bir adıma tıklayın. Bu bir simülasyon, veriler örnektir.</p>
-          <div class="pipeline-panes">
-            <div>
-              <p class="pane-title mono">log</p>
-              <div class="pipeline-log mono"></div>
+          <div id="request">
+            <div class="pipeline-head">
+              <h3>Bir istek hangi yoldan geçer?</h3>
+              <div class="pipeline-actions">
+                <button class="pill-btn" type="button" data-request="valid">Geçerli istek</button>
+                <button class="pill-btn" type="button" data-request="invalid">Rastgele hata</button>
+              </div>
             </div>
-            <div>
-              <p class="pane-title mono">yanıt <span class="pipeline-status"></span></p>
-              <pre class="pipeline-response mono"></pre>
+            <ol class="pipeline-track">
+              <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">API</button><span class="pipeline-sub mono">REST endpoint</span><span class="pipeline-state mono"></span></li>
+              <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Validation</button><span class="pipeline-sub mono">FluentValidation</span><span class="pipeline-state mono"></span></li>
+              <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Transaction</button><span class="pipeline-sub mono">Pipeline behavior</span><span class="pipeline-state mono"></span></li>
+              <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Handler</button><span class="pipeline-sub mono">MediatR</span><span class="pipeline-state mono"></span></li>
+              <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">PostgreSQL</button><span class="pipeline-sub mono">Dapper</span><span class="pipeline-state mono"></span></li>
+            </ol>
+            <p class="pipeline-hint">Kodunu görmek için bir adıma tıklayın. Bu bir simülasyon, veriler örnektir.</p>
+            <div class="pipeline-details" hidden>
+            <div class="pipeline-panes">
+              <div>
+                <p class="pane-title mono">log</p>
+                <div class="pipeline-log mono"></div>
+              </div>
+              <div>
+                <p class="pane-title mono">yanıt <span class="pipeline-status"></span></p>
+                <pre class="pipeline-response mono"></pre>
+              </div>
             </div>
+            <p class="pipeline-why"></p>
+            </div>
+            <p class="sr-only" role="status"></p>
           </div>
-          <p class="pipeline-why"></p>
-          <p class="sr-only" role="status"></p>
+          <div class="race" id="race" hidden>
+            <div class="pipeline-head">
+              <h3>Son ürünü kim alır?</h3>
+              <div class="pipeline-actions">
+                <label class="race-switch"><input type="checkbox" data-lock /> Satırı kilitle</label>
+                <button class="pill-btn" type="button" data-race>On istek gönder</button>
+              </div>
+            </div>
+            <div class="race-sql mono"><code>SELECT stock FROM products WHERE id = 42<span class="race-lock"> FOR UPDATE</span>;</code><span>stok <b class="race-stock">1</b></span></div>
+            <ol class="race-rows mono"></ol>
+            <p class="race-legend mono"><span class="is-waiting">kilit bekliyor</span><span class="is-working">okuyor ve yazıyor</span></p>
+            <p class="race-why" role="status">Stokta bir ürün var ve on müşteri aynı anda istiyor.</p>
+          </div>
         </div>
       </div>
     <a class="scroll-next mono" href="#stack" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -443,8 +466,8 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 
           <article class="project-card spot reveal" data-tech="Git">
             <div class="project-media project-media--code" aria-hidden="true">
-              <pre><code><span class="mut">$ npm run build</span>
-<span class="add">✓ compiled — 0 errors</span>
+              <pre><code><span class="mut"># html · css · javascript</span>
+<span class="add">✓ 6 senaryo geçti</span>
 <span class="mut">$ git push origin main</span>
 <span class="k">→ GitHub Pages</span> <span class="pass">deployed ✓</span></code></pre>
             </div>
@@ -508,38 +531,6 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 
         </div>
       </div>
-    <a class="scroll-next mono" href="#tests" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-    </section>
-
-    <!-- ============ TESTS ============ -->
-
-    <section id="tests" class="section" aria-labelledby="tests-h">
-      <div class="container">
-        <p class="eyebrow reveal">// testler</p>
-        <h2 id="tests-h" class="reveal">Bu site kendini test eder.</h2>
-        <p class="tests-lead reveal">Senaryolar, sitenin gerçek bir kopyasında gözünüzün önünde koşar. Emin olmak için siteyi bozup testlerin hatayı yakalamasını izleyebilirsiniz.</p>
-        <div class="runner reveal" id="runner">
-          <div class="runner-head">
-            <button class="pill-btn" type="button" data-run="clean">Testleri başlat</button>
-            <button class="pill-btn" type="button" data-run="broken">Siteyi boz ve test et</button>
-            <button class="pill-btn" type="button" data-stop hidden>Durdur</button>
-          </div>
-          <div class="runner-body">
-            <ol class="runner-list"></ol>
-            <div class="runner-stage">
-              <div class="term-bar"><span></span><span></span><span></span><p class="runner-address mono">tamerpusat.com/tr.html</p><p class="runner-time mono" aria-hidden="true"></p></div>
-              <div class="runner-screen">
-                <button class="runner-poster" type="button" data-run="clean">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
-                  <span class="mono">Testleri başlat</span>
-                </button>
-                <svg class="runner-cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#09090b" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              </div>
-            </div>
-          </div>
-          <p class="runner-result" role="status"></p>
-        </div>
-      </div>
     <a class="scroll-next mono" href="#experience" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
 
@@ -598,6 +589,35 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
             </div>
           </li>
         </ol>
+      </div>
+    <a class="scroll-next mono" href="#tests" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ TESTS ============ -->
+
+    <section id="tests" class="section" aria-labelledby="tests-h">
+      <div class="container">
+        <p class="eyebrow reveal">// testler</p>
+        <h2 id="tests-h" class="reveal">Bu site kendini test eder.</h2>
+        <p class="tests-lead reveal">Senaryolar, sitenin gerçek bir kopyasında gözünüzün önünde koşar. Emin olmak için siteyi bozup testlerin hatayı yakalamasını izleyebilirsiniz.</p>
+        <div class="runner reveal" id="runner">
+          <div class="runner-head">
+            <button class="pill-btn" type="button" data-run="clean">Testleri başlat</button>
+            <button class="pill-btn" type="button" data-run="broken">Siteyi boz ve test et</button>
+            <button class="pill-btn" type="button" data-stop hidden>Durdur</button>
+            <span class="runner-note mono">6 senaryo, yaklaşık 30 saniye</span>
+          </div>
+          <div class="runner-body" hidden>
+            <ol class="runner-list"></ol>
+            <div class="runner-stage">
+              <div class="term-bar"><span></span><span></span><span></span><p class="runner-address mono">tamerpusat.com/tr.html</p><p class="runner-time mono" aria-hidden="true"></p></div>
+              <div class="runner-screen">
+                <svg class="runner-cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#09090b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="runner-result" role="status"></p>
+        </div>
       </div>
     <a class="scroll-next mono" href="#gallery" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
@@ -668,6 +688,44 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 
   </main>
 
+  <!-- ============ SUMMARY ============ -->
+  <dialog class="modal summary-modal" id="summary" aria-labelledby="summary-h">
+    <div class="summary-head">
+      <img src="assets/pp.webp" alt="" width="72" height="72" loading="lazy" />
+      <div>
+        <h2 id="summary-h">Tamer Pusat</h2>
+        <p>Full-Stack Developer · TÜRKSAT AR-GE, Ankara</p>
+      </div>
+    </div>
+    <p class="summary-lead">Kurumsal web servisleri ve API’ler geliştiriyorum. Onları test eden otomasyonu da yazıyorum.</p>
+    <div class="summary-body">
+      <section>
+        <h3>Ne yaparım</h3>
+        <dl>
+            <div><dt>Backend</dt><dd>.NET, C#, Clean Architecture, CQRS/MediatR, Dapper, PostgreSQL</dd></div>
+            <div><dt>Test otomasyonu</dt><dd>Java, Selenium, Cucumber, TestNG, Rest Assured</dd></div>
+            <div><dt>Arayüz</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Deneyim</dt><dd>2025’ten beri TÜRKSAT, 2019’da HAVELSAN’da AR-GE stajı</dd></div>
+            <div><dt>Eğitim</dt><dd>Yazılım Mühendisliği, İzmir Ekonomi Üniversitesi (%100 İngilizce)</dd></div>
+            <div><dt>Diller</dt><dd>Türkçe (ana dil), İngilizce (C2)</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h3>Öne çıkan üç iş</h3>
+        <ul>
+            <li><button class="summary-work" type="button" data-project="0"><strong>KODSIS CRM Modernizasyonu</strong><span>Eski PHP uygulamasını .NET’e taşımak</span></button></li>
+            <li><button class="summary-work" type="button" data-project="2"><strong>Test Otomasyon Paketi</strong><span>Taşınan servisler için uçtan uca testler</span></button></li>
+            <li><button class="summary-work" type="button" data-project="1"><strong>KODSIS Envanter Platformu</strong><span>Analiz ve teknik gereksinimler</span></button></li>
+        </ul>
+      </section>
+    </div>
+    <div class="summary-actions">
+      <a class="btn btn-primary" href="cv/tr.html" target="_blank" rel="noopener">CV’yi aç</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/tamerpusat/" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Kopyalandı ✓" aria-label="E-posta adresini kopyala">contact@tamerpusat.com</button>
+    </div>
+  </dialog>
+
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -693,6 +751,7 @@ Gelişime Açık
   <script src="script.js?v=2"></script>
   <script src="interactive.js?v=1"></script>
   <script src="pipeline.js?v=1"></script>
+  <script src="race.js?v=1"></script>
   <script src="terminal.js?v=1"></script>
   <script src="selftest.js?v=1"></script>
 </body>

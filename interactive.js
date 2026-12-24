@@ -40,6 +40,11 @@ const site = {
   createModal(className) {
     const modal = document.createElement("dialog");
     modal.className = `modal ${className}`;
+    document.body.append(modal);
+    return site.prepareModal(modal);
+  },
+
+  prepareModal(modal) {
     const close = document.createElement("button");
     close.type = "button";
     close.className = "modal-close";
@@ -48,7 +53,6 @@ const site = {
     close.addEventListener("click", () => modal.close());
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
     modal.append(close);
-    document.body.append(modal);
     return modal;
   },
 };
@@ -111,6 +115,27 @@ const site = {
     // The code preview opens it as well. The button above does the same for keyboards.
     card.querySelector(".project-media").addEventListener("click", () => site.openProject(i));
   });
+})();
+
+/* ---------- The 30-second summary, also at #summary and #ozet ---------- */
+(function summary() {
+  const modal = site.prepareModal(document.getElementById("summary"));
+  const hash = document.documentElement.lang === "tr" ? "#ozet" : "#summary";
+  const address = (end) => { try { history.replaceState(null, "", location.pathname + location.search + end); } catch {} };
+
+  site.openSummary = () => {
+    modal.showModal();
+    modal.scrollTop = 0;
+    // So that the address can be copied and sent to somebody
+    address(hash);
+  };
+  modal.addEventListener("close", () => address(""));
+  document.querySelector("[data-summary]").addEventListener("click", site.openSummary);
+  modal.querySelectorAll("[data-project]").forEach((button) => button.addEventListener("click", () => {
+    modal.close();
+    site.openProject(Number(button.dataset.project));
+  }));
+  if (/^#(ozet|summary)$/.test(location.hash)) site.openSummary();
 })();
 
 /* ---------- Stack: show the projects behind a technology ---------- */

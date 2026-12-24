@@ -30,7 +30,7 @@ const visit = {
   };
 
   // Skip for reduced motion or repeat visits in the same session
-  if (reduceMotion || underTest || visit.get("introSeen")) {
+  if (reduceMotion || document.documentElement.classList.contains("intro-seen")) {
     overlay.remove();
     return;
   }

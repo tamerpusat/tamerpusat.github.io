@@ -193,6 +193,7 @@
 
   // Keeps the page still: every pane is as tall as its longest content will be
   function reserveSpace() {
+    if (!log.offsetWidth) return;
     const everything = [...valid, ...invalid.flat()];
     const tallest = (element, fill) => {
       const probe = element.cloneNode(false);
@@ -265,8 +266,17 @@
     }
   }
 
-  find("[data-request=valid]").addEventListener("click", () => send(nextValid(), true));
-  find("[data-request=invalid]").addEventListener("click", () => send(nextInvalid(), true));
+  // The log and the response only take up space once somebody wants to know more
+  const details = find(".pipeline-details");
+  const ask = (scenario) => {
+    if (details.hidden) {
+      details.hidden = false;
+      reserveSpace();
+    }
+    send(scenario, true);
+  };
+  find("[data-request=valid]").addEventListener("click", () => ask(nextValid()));
+  find("[data-request=invalid]").addEventListener("click", () => ask(nextInvalid()));
 
   /* ---------- The code behind every step ---------- */
 
@@ -430,7 +440,6 @@ RETURNING id;`,
 
   /* ---------- Start ---------- */
 
-  reserveSpace();
   document.fonts?.ready.then(reserveSpace);
   let resizing;
   window.addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(reserveSpace, 150); });
