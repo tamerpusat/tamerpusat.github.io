@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tamer Pusat — Full-Stack Developer</title>
 
-  <meta name="description" content="Tamer Pusat — Full-Stack Developer at TÜRKSAT R&D. Building end-to-end web services and RESTful APIs with .NET, Clean Architecture, CQRS/MediatR, Dapper and PostgreSQL." />
+  <meta name="description" content="Tamer Pusat, TÜRKSAT AR-GE’de Full-Stack Developer. .NET, Clean Architecture, CQRS/MediatR, Dapper ve PostgreSQL ile uçtan uca web servisleri ve RESTful API’ler geliştiriyor." />
   <meta name="author" content="Tamer Pusat" />
+  <link rel="canonical" href="https://tamerpusat.com/tr.html" />
+  <link rel="alternate" hreflang="en" href="https://tamerpusat.com/" />
+  <link rel="alternate" hreflang="tr" href="https://tamerpusat.com/tr.html" />
+  <link rel="alternate" hreflang="x-default" href="https://tamerpusat.com/" />
   <meta name="theme-color" content="#09090B" />
   <meta name="color-scheme" content="dark" />
   <meta name="robots" content="index, follow" />
@@ -14,15 +18,20 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tamer Pusat — Full-Stack Developer" />
-  <meta property="og:description" content="Building end-to-end web services and RESTful APIs. Turning complex ideas into scalable, maintainable software." />
-  <meta property="og:image" content="assets/pp.jpg" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:description" content="Kurumsal web uygulamaları ve RESTful API’ler: sade, güvenilir ve sürdürülebilir yazılım çözümleri." />
+  <meta property="og:url" content="https://tamerpusat.com/tr.html" />
+  <meta property="og:site_name" content="Tamer Pusat" />
+  <meta property="og:image" content="https://tamerpusat.com/assets/og-tr.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tamer Pusat, Full-Stack Developer" />
+  <meta property="og:locale" content="tr_TR" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tamer Pusat — Full-Stack Developer" />
-  <meta name="twitter:description" content="Building end-to-end web services and RESTful APIs with .NET, CQRS/MediatR, Dapper and PostgreSQL." />
-  <meta name="twitter:image" content="assets/pp.jpg" />
+  <meta name="twitter:description" content=".NET, CQRS/MediatR, Dapper ve PostgreSQL ile web servisleri ve RESTful API’ler." />
+  <meta name="twitter:image" content="https://tamerpusat.com/assets/og-tr.jpg" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -32,7 +41,7 @@
   <link rel="stylesheet" href="style.css?v=2" />
   <script>
     // Before the first paint, so that the intro does not flash when it has already been seen
-    try { if (sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
+    try { if (window.name === "selftest" || sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
   </script>
 
   <script type="application/ld+json">
@@ -42,6 +51,7 @@
     "name": "Tamer Pusat",
     "jobTitle": "Full-Stack Developer",
     "url": "https://tamerpusat.com",
+    "image": "https://tamerpusat.com/assets/pp.jpg",
     "email": "mailto:contact@tamerpusat.com",
     "description": "Full-Stack Developer building end-to-end web services and RESTful APIs with .NET, CQRS/MediatR, Dapper and PostgreSQL.",
     "worksFor": { "@type": "Organization", "name": "TÜRKSAT" },
@@ -133,7 +143,7 @@
           <div class="photo-glow" aria-hidden="true"></div>
           <div class="photo-ring" aria-hidden="true"></div>
           <div class="photo-frame">
-            <img src="assets/pp.jpg" alt="Tamer Pusat portresi" width="640" height="640" fetchpriority="high" />
+            <img src="assets/pp.webp" alt="Tamer Pusat portresi" width="640" height="640" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -498,6 +508,38 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 
         </div>
       </div>
+    <a class="scroll-next mono" href="#tests" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ TESTS ============ -->
+
+    <section id="tests" class="section" aria-labelledby="tests-h">
+      <div class="container">
+        <p class="eyebrow reveal">// testler</p>
+        <h2 id="tests-h" class="reveal">Bu site kendini test eder.</h2>
+        <p class="tests-lead reveal">Senaryolar, sitenin gerçek bir kopyasında gözünüzün önünde koşar. Emin olmak için siteyi bozup testlerin hatayı yakalamasını izleyebilirsiniz.</p>
+        <div class="runner reveal" id="runner">
+          <div class="runner-head">
+            <button class="pill-btn" type="button" data-run="clean">Testleri başlat</button>
+            <button class="pill-btn" type="button" data-run="broken">Siteyi boz ve test et</button>
+            <button class="pill-btn" type="button" data-stop hidden>Durdur</button>
+          </div>
+          <div class="runner-body">
+            <ol class="runner-list"></ol>
+            <div class="runner-stage">
+              <div class="term-bar"><span></span><span></span><span></span><p class="runner-address mono">tamerpusat.com/tr.html</p><p class="runner-time mono" aria-hidden="true"></p></div>
+              <div class="runner-screen">
+                <button class="runner-poster" type="button" data-run="clean">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+                  <span class="mono">Testleri başlat</span>
+                </button>
+                <svg class="runner-cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#09090b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="runner-result" role="status"></p>
+        </div>
+      </div>
     <a class="scroll-next mono" href="#experience" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
 
@@ -567,17 +609,17 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
         <p class="eyebrow reveal">// kod dışında</p>
         <h2 id="gallery-h" class="reveal">Koleksiyon.</h2>
         <div class="about-gallery">
-          <figure class="reveal"><img src="assets/g-liberty.jpg" alt="Özgürlük Heykeli’nin yanında, New York" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-desert.jpg" alt="Çölde gün batımında" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-times.jpg" alt="Geceleyin Times Square, New York" loading="lazy" /></figure>
-          <figure class="reveal wide"><img src="assets/g-pool.jpg" alt="Havuz kenarında" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-yacht.jpg" alt="Geceleyin Burj Al Arab yakınında bir yatta, Dubai" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-drive.jpg" alt="Yolda" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-burj.jpg" alt="Geceleyin Dubai silüeti" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-child.jpg" alt="Çocukken Tamer Pusat" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-marina.jpg" alt="Gün batımında marina manzarası" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-villa.jpg" alt="Modern bir villada" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-villa2.jpg" alt="Gece modern bir villanın önünde" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-liberty.webp" alt="Özgürlük Heykeli’nin yanında, New York" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-desert.webp" alt="Çölde gün batımında" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-times.webp" alt="Geceleyin Times Square, New York" loading="lazy" /></figure>
+          <figure class="reveal wide"><img src="assets/g-pool.webp" alt="Havuz kenarında" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-yacht.webp" alt="Geceleyin Burj Al Arab yakınında bir yatta, Dubai" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-drive.webp" alt="Yolda" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-burj.webp" alt="Geceleyin Dubai silüeti" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-child.webp" alt="Çocukken Tamer Pusat" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-marina.webp" alt="Gün batımında marina manzarası" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-villa.webp" alt="Modern bir villada" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-villa2.webp" alt="Gece modern bir villanın önünde" loading="lazy" /></figure>
         </div>
       </div>
     <a class="scroll-next mono" href="#contact" aria-label="Sonraki bölüme kaydır"><span>kaydır</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -652,5 +694,6 @@ Gelişime Açık
   <script src="interactive.js?v=1"></script>
   <script src="pipeline.js?v=1"></script>
   <script src="terminal.js?v=1"></script>
+  <script src="selftest.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 — Tamer Pusat</title>
+  <meta name="theme-color" content="#09090B" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- GitHub Pages serves this page for every missing address, so all paths start at the root -->
+  <link rel="stylesheet" href="/style.css?v=2" />
+  <style>
+    body { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 2rem; padding: 2rem 5%; background: radial-gradient(1200px 800px at 50% 40%, #0e0b18, var(--bg) 70%); }
+    h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); text-align: center; }
+    .intro-terminal { width: min(520px, 90vw); }
+    .intro-lines { min-height: 0; }
+    .btn-row { justify-content: center; }
+  </style>
+</head>
+<body>
+  <h1 id="title">There is nothing here.</h1>
+  <div class="intro-terminal">
+    <div class="term-bar"><span></span><span></span><span></span><p class="mono">bash</p></div>
+    <pre class="intro-lines mono"><span class="k">tamer@portfolio:~$</span> cd <span id="path">/</span>
+<span id="error">bash: no such page (404)</span>
+<span class="k">tamer@portfolio:~$</span> cd ~<span class="cursor"></span></pre>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" id="home" href="/">Back to the site</a>
+    <a class="btn btn-ghost" id="other" href="/tr.html" lang="tr">Türkçe</a>
+  </div>
+  <script>
+    let path = location.pathname;
+    try { path = decodeURIComponent(path); } catch {}
+    document.getElementById("path").textContent = path.length > 60 ? path.slice(0, 60) + "…" : path;
+    if (navigator.language.startsWith("tr")) {
+      document.documentElement.lang = "tr";
+      document.getElementById("title").textContent = "Burada bir şey yok.";
+      document.getElementById("error").textContent = "bash: böyle bir sayfa yok (404)";
+      Object.assign(document.getElementById("home"), { textContent: "Siteye dön", href: "/tr.html" });
+      Object.assign(document.getElementById("other"), { textContent: "English", href: "/", lang: "en" });
+    }
+  </script>
+</body>
+</html>

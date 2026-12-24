@@ -2,7 +2,7 @@
 // Tamer Pusat — Portfolio
 // self-typing previews · stack filter
 // project details · photo viewer · copy email · language switch
-// Uses `reduceMotion` and `visit` from script.js. Shares `site` with pipeline.js and terminal.js.
+// Uses `reduceMotion` and `visit` from script.js. Shares `site` with the files after it.
 // ============================================================
 
 const site = {
@@ -21,6 +21,19 @@ const site = {
 
   scrollTo(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  },
+
+  // Every option gets its turn, in a random order, and never the same one twice in a row
+  shuffled(options) {
+    let bag = [];
+    let last;
+    return () => {
+      if (!bag.length) bag = [...options];
+      const candidates = bag.filter((option) => option !== last);
+      last = candidates[Math.floor(Math.random() * candidates.length)];
+      bag.splice(bag.indexOf(last), 1);
+      return last;
+    };
   },
 
   // A dialog that closes with its button, with Escape and with a click beside it

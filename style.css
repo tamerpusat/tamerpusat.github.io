@@ -767,6 +767,57 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 720px) { .photo-arrow { top: auto; bottom: 1.4rem; translate: none; } }
 
 /* ============================================================
+   The site tests itself
+   ============================================================ */
+.tests-lead { max-width: 62ch; font-size: 1.06rem; }
+.runner { margin-top: 2.4rem; padding: 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.runner-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; min-height: 2.2rem; }
+.runner-head [hidden], .is-running .runner-head [data-run] { display: none; }
+.term-bar .runner-time { margin-left: auto; }
+.runner-body { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1rem; height: 470px; margin-top: 1.1rem; }
+
+.runner-list { position: relative; list-style: none; overflow-y: auto; min-width: 0; padding: 0.5rem; background: #0d0d10; border: 1px solid var(--border); border-radius: var(--radius-sm); overscroll-behavior: contain; }
+.scenario summary { display: flex; align-items: baseline; gap: 0.7rem; padding: 0.6rem 0.7rem; border-radius: 10px; cursor: pointer; list-style: none; font-size: 0.9rem; font-weight: 550; line-height: 1.45; transition: background 200ms; }
+.scenario summary::-webkit-details-marker { display: none; }
+.scenario summary:hover { background: rgba(255, 255, 255, 0.03); }
+.scenario-name { flex: 1; }
+.scenario-time { font: 400 0.7rem var(--mono); color: var(--muted-2); white-space: nowrap; }
+.scenario ol { list-style: none; padding: 0.1rem 0.7rem 0.7rem; font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
+.scenario ol li { display: flex; align-items: baseline; gap: 0.7rem; padding: 0.22rem 0; transition: color 200ms; }
+.mark { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted-2); transition: background 200ms, border-color 200ms; }
+.scenario .is-active > summary .mark, .scenario li.is-active .mark { border-color: var(--accent-2); background: var(--accent); animation: working 900ms ease-in-out infinite alternate; }
+.scenario .is-passed > summary .mark, .scenario li.is-passed .mark { border-color: var(--pass); background: var(--pass); }
+.scenario .is-failed > summary .mark, .scenario li.is-failed .mark { border-color: #f87171; background: #f87171; }
+.scenario li.is-active, .scenario li.is-passed, .scenario li.is-failed { color: var(--text); }
+.scenario li.is-skipped { opacity: 0.45; }
+.step-error { display: block; margin-top: 0.2rem; font: 400 0.74rem/1.6 var(--mono); color: #f87171; }
+@keyframes working { to { opacity: 0.35; } }
+
+/* Blurring a page inside a scaled frame leaves mirrored shadows */
+.under-test .modal::backdrop { background: rgba(9, 9, 11, 0.88); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.runner-stage { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.runner-screen { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.runner-screen iframe { display: block; border: 0; background: var(--bg); color-scheme: dark; transform-origin: 0 0; pointer-events: none; }
+.runner-poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; width: 100%; color: var(--text); background: radial-gradient(420px 260px at 50% 45%, var(--accent-soft), transparent 75%); border: 0; cursor: pointer; }
+.runner-poster[hidden] { display: none; }
+.runner-poster svg { box-sizing: content-box; padding: 1.2rem; color: #fff; background: var(--accent); border-radius: 50%; box-shadow: 0 10px 38px var(--accent-glow); transition: transform 250ms var(--ease); }
+.runner-poster:hover svg { transform: scale(1.07); }
+.runner-cursor { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); transition: translate 430ms var(--ease), opacity 200ms, scale 120ms; }
+.runner-cursor.is-visible { opacity: 1; }
+.runner-cursor.is-clicking { scale: 0.78; }
+
+.runner-result { min-height: 3.2em; margin-top: 1rem; font-size: 0.95rem; color: var(--text); }
+.has-passed .runner-result { color: var(--pass); }
+.has-failed .runner-result { color: #fca5a5; }
+
+@media (max-width: 860px) {
+  .runner { padding: 1rem; }
+  .runner-body { display: flex; flex-direction: column-reverse; height: auto; }
+  .runner-stage { height: 460px; }
+  .runner-list { height: 330px; }
+}
+
+/* ============================================================
    Email address
    ============================================================ */
 .contact-cell { position: relative; display: grid; }

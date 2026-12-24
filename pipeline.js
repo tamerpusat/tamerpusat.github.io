@@ -126,20 +126,8 @@
     ],
   ];
 
-  // Every option gets its turn, in a random order, and never the same one twice in a row
-  const shuffled = (options) => {
-    let bag = [];
-    let last;
-    return () => {
-      if (!bag.length) bag = [...options];
-      const candidates = bag.filter((option) => option !== last);
-      last = candidates[Math.floor(Math.random() * candidates.length)];
-      bag.splice(bag.indexOf(last), 1);
-      return last;
-    };
-  };
-  const nextValid = shuffled(valid);
-  const nextStop = shuffled(invalid.map(shuffled));
+  const nextValid = site.shuffled(valid);
+  const nextStop = site.shuffled(invalid.map((options) => site.shuffled(options)));
   const nextInvalid = () => nextStop()();
 
   /* ---------- Drawing ---------- */

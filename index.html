@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tamer Pusat — Full-Stack Developer</title>
 
-  <meta name="description" content="Tamer Pusat — Full-Stack Developer at TÜRKSAT R&D. Building end-to-end web services and RESTful APIs with .NET, Clean Architecture, CQRS/MediatR, Dapper and PostgreSQL." />
+  <meta name="description" content="Tamer Pusat — Full-Stack Developer at TÜRKSAT R&amp;D. Building end-to-end web services and RESTful APIs with .NET, Clean Architecture, CQRS/MediatR, Dapper and PostgreSQL." />
   <meta name="author" content="Tamer Pusat" />
+  <link rel="canonical" href="https://tamerpusat.com/" />
+  <link rel="alternate" hreflang="en" href="https://tamerpusat.com/" />
+  <link rel="alternate" hreflang="tr" href="https://tamerpusat.com/tr.html" />
+  <link rel="alternate" hreflang="x-default" href="https://tamerpusat.com/" />
   <meta name="theme-color" content="#09090B" />
   <meta name="color-scheme" content="dark" />
   <meta name="robots" content="index, follow" />
@@ -15,14 +19,19 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tamer Pusat — Full-Stack Developer" />
   <meta property="og:description" content="Building end-to-end web services and RESTful APIs. Turning complex ideas into scalable, maintainable software." />
-  <meta property="og:image" content="assets/pp.jpg" />
+  <meta property="og:url" content="https://tamerpusat.com/" />
+  <meta property="og:site_name" content="Tamer Pusat" />
+  <meta property="og:image" content="https://tamerpusat.com/assets/og-en.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tamer Pusat, Full-Stack Developer" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tamer Pusat — Full-Stack Developer" />
   <meta name="twitter:description" content="Building end-to-end web services and RESTful APIs with .NET, CQRS/MediatR, Dapper and PostgreSQL." />
-  <meta name="twitter:image" content="assets/pp.jpg" />
+  <meta name="twitter:image" content="https://tamerpusat.com/assets/og-en.jpg" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -32,7 +41,7 @@
   <link rel="stylesheet" href="style.css?v=2" />
   <script>
     // Before the first paint, so that the intro does not flash when it has already been seen
-    try { if (sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
+    try { if (window.name === "selftest" || sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
   </script>
 
   <script type="application/ld+json">
@@ -42,6 +51,7 @@
     "name": "Tamer Pusat",
     "jobTitle": "Full-Stack Developer",
     "url": "https://tamerpusat.com",
+    "image": "https://tamerpusat.com/assets/pp.jpg",
     "email": "mailto:contact@tamerpusat.com",
     "description": "Full-Stack Developer building end-to-end web services and RESTful APIs with .NET, CQRS/MediatR, Dapper and PostgreSQL.",
     "worksFor": { "@type": "Organization", "name": "TÜRKSAT" },
@@ -134,7 +144,7 @@
           <div class="photo-glow" aria-hidden="true"></div>
           <div class="photo-ring" aria-hidden="true"></div>
           <div class="photo-frame">
-            <img src="assets/pp.jpg" alt="Portrait of Tamer Pusat" width="640" height="640" fetchpriority="high" />
+            <img src="assets/pp.webp" alt="Portrait of Tamer Pusat" width="640" height="640" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -499,6 +509,38 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 
         </div>
       </div>
+    <a class="scroll-next mono" href="#tests" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ TESTS ============ -->
+
+    <section id="tests" class="section" aria-labelledby="tests-h">
+      <div class="container">
+        <p class="eyebrow reveal">// tests</p>
+        <h2 id="tests-h" class="reveal">This site tests itself.</h2>
+        <p class="tests-lead reveal">The scenarios run in a real copy of the site, right in front of you. To be sure, break the site and watch the tests catch it.</p>
+        <div class="runner reveal" id="runner">
+          <div class="runner-head">
+            <button class="pill-btn" type="button" data-run="clean">Run the tests</button>
+            <button class="pill-btn" type="button" data-run="broken">Break it and test</button>
+            <button class="pill-btn" type="button" data-stop hidden>Stop</button>
+          </div>
+          <div class="runner-body">
+            <ol class="runner-list"></ol>
+            <div class="runner-stage">
+              <div class="term-bar"><span></span><span></span><span></span><p class="runner-address mono">tamerpusat.com/</p><p class="runner-time mono" aria-hidden="true"></p></div>
+              <div class="runner-screen">
+                <button class="runner-poster" type="button" data-run="clean">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+                  <span class="mono">Run the tests</span>
+                </button>
+                <svg class="runner-cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#09090b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="runner-result" role="status"></p>
+        </div>
+      </div>
     <a class="scroll-next mono" href="#experience" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
 
@@ -566,17 +608,17 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
         <p class="eyebrow reveal">// beyond the code</p>
         <h2 id="gallery-h" class="reveal">Snapshots.</h2>
         <div class="about-gallery">
-          <figure class="reveal"><img src="assets/g-liberty.jpg" alt="By the Statue of Liberty, New York" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-desert.jpg" alt="At sunset in the desert" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-times.jpg" alt="Times Square at night, New York" loading="lazy" /></figure>
-          <figure class="reveal wide"><img src="assets/g-pool.jpg" alt="By the pool" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-yacht.jpg" alt="On a yacht at night by the Burj Al Arab, Dubai" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-drive.jpg" alt="On the road" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-burj.jpg" alt="Night skyline view over Dubai" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-child.jpg" alt="Tamer Pusat as a child" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-marina.jpg" alt="By the marina at sunset" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-villa.jpg" alt="At a modern villa" loading="lazy" /></figure>
-          <figure class="reveal"><img src="assets/g-villa2.jpg" alt="Outside a modern villa at night" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-liberty.webp" alt="By the Statue of Liberty, New York" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-desert.webp" alt="At sunset in the desert" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-times.webp" alt="Times Square at night, New York" loading="lazy" /></figure>
+          <figure class="reveal wide"><img src="assets/g-pool.webp" alt="By the pool" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-yacht.webp" alt="On a yacht at night by the Burj Al Arab, Dubai" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-drive.webp" alt="On the road" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-burj.webp" alt="Night skyline view over Dubai" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-child.webp" alt="Tamer Pusat as a child" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-marina.webp" alt="By the marina at sunset" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-villa.webp" alt="At a modern villa" loading="lazy" /></figure>
+          <figure class="reveal"><img src="assets/g-villa2.webp" alt="Outside a modern villa at night" loading="lazy" /></figure>
         </div>
       </div>
     <a class="scroll-next mono" href="#contact" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -652,5 +694,6 @@ Continuous Learner
   <script src="interactive.js?v=1"></script>
   <script src="pipeline.js?v=1"></script>
   <script src="terminal.js?v=1"></script>
+  <script src="selftest.js?v=1"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// True in the copy of the site that selftest.js opens in a frame
+const underTest = window.name === "selftest" && window.parent !== window;
+
 // What this visit remembers. Browsers that block cookies refuse it, and the site has to work there too.
 const visit = {
   get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },
@@ -27,7 +30,7 @@ const visit = {
   };
 
   // Skip for reduced motion or repeat visits in the same session
-  if (reduceMotion || visit.get("introSeen")) {
+  if (reduceMotion || underTest || visit.get("introSeen")) {
     overlay.remove();
     return;
   }
