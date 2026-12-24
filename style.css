@@ -582,7 +582,8 @@ p { color: var(--muted); }
   padding: 0.4rem 0.85rem; cursor: pointer;
   transition: color 200ms, background 200ms, border-color 200ms;
 }
-.pill-btn:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+/* Touch screens would keep the hover after a tap */
+@media (hover: hover) { .pill-btn:hover { color: #fff; background: var(--accent); border-color: var(--accent); } }
 
 html { scrollbar-gutter: stable; }
 body:has(dialog[open]) { overflow: hidden; }
@@ -611,40 +612,91 @@ body:has(dialog[open]) { overflow: hidden; }
 /* ============================================================
    Request pipeline
    ============================================================ */
-.pipeline { --signal: var(--accent); margin-top: 4rem; padding: 1.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.pipeline { --signal: var(--accent); --bad: #f87171; margin-top: 4rem; padding: 1.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .pipeline.ok { --signal: var(--pass); }
-.pipeline.bad { --signal: #f87171; }
+.pipeline.bad { --signal: var(--bad); }
 .pipeline-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .pipeline-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.pipeline-track { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: 2.2rem 0 1.8rem; }
+
+.pipeline-track { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: 2.2rem 0 1.4rem; }
 .pipeline-track li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-/* The wire to the previous step, and the signal that runs along it */
-.pipeline-track li + li::before, .pipeline-track li + li::after {
-  content: ""; position: absolute; top: 6px; left: -50%; width: 100%; height: 1px; background: rgba(255, 255, 255, 0.1);
+/* The wire to the next step, and the signal that runs along it */
+.pipeline-track li:not(:last-child)::before, .pipeline-track li:not(:last-child)::after {
+  content: ""; position: absolute; top: 6px; left: 50%; width: 100%; height: 1px; background: rgba(255, 255, 255, 0.1);
 }
-.pipeline-track li + li::after { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); transform: scaleX(0); transform-origin: left; transition: transform 420ms var(--ease), background 200ms; }
-.pipeline-track li.reached::after { transform: scaleX(1); }
-.pipeline-track li.answered::after { background: var(--signal); }
+.pipeline-track li:not(:last-child)::after { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); transform: scaleX(0); transform-origin: left; transition: transform 280ms var(--ease), background 200ms; }
+.pipeline-track li:has(+ .reached)::after { transform: none; }
+.pipeline-track li:has(+ .answered)::after { background: var(--signal); }
+
 .pipeline-dot { position: relative; z-index: 1; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted-2); transition: border-color 200ms, background 200ms, box-shadow 200ms; }
-.reached .pipeline-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 16px var(--accent-glow); transition-delay: 260ms; }
-.answered .pipeline-dot { border-color: var(--signal); background: var(--signal); box-shadow: none; transition-delay: 0ms; }
-.failed .pipeline-dot { border-color: #f87171; background: #f87171; }
-.pipeline-name { margin-top: 0.8rem; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.reached .pipeline-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
+.answered .pipeline-dot { border-color: var(--signal); background: var(--signal); box-shadow: none; }
+/* After a failure, only the step that caused it is filled */
+.bad .answered .pipeline-dot { background: var(--surface); }
+.pipeline .failed .pipeline-dot { border-color: var(--bad); background: var(--bad); box-shadow: 0 0 16px rgba(248, 113, 113, 0.5); }
+.skipped { opacity: 0.45; }
+.resetting *, .resetting *::before, .resetting *::after { transition: none !important; }
+
+.pipeline-name { margin-top: 0.8rem; font: 600 0.95rem/1.7 var(--font); letter-spacing: -0.01em; color: var(--text); background: none; border: 0; cursor: pointer; }
+/* The whole step can be clicked */
+.pipeline-name::after { content: ""; position: absolute; inset: -0.6rem 0; z-index: 2; }
+.pipeline-track li:hover .pipeline-name { color: var(--accent-2); }
 .pipeline-sub { font-size: 0.7rem; color: var(--muted); }
-.pipeline-log { min-height: 1.7em; padding-top: 1.1rem; border-top: 1px solid var(--border); box-sizing: content-box; }
-.pipeline.ok .pipeline-log { color: var(--pass); }
-.pipeline.bad .pipeline-log { color: #f87171; }
+.pipeline-state { min-height: 1.7em; margin-top: 0.3rem; font-size: 0.72rem; color: var(--accent-2); }
+.answered .pipeline-state { color: var(--signal); }
+.skipped .pipeline-state { color: var(--muted); }
+.pipeline-hint { font-size: 0.82rem; text-align: center; margin-bottom: 1.6rem; }
+
+.pipeline-panes { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; }
+.pipeline-panes > div { position: relative; min-width: 0; padding: 0.9rem 1.1rem 1rem; background: #0d0d10; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.pane-title { display: flex; justify-content: space-between; gap: 1rem; min-height: 1.7em; margin-bottom: 0.5rem; font-size: 0.72rem; color: var(--muted-2); }
+.pipeline-status { color: var(--signal); }
+.pipeline-log, .pipeline-response { font-size: 0.74rem; line-height: 1.75; color: #d4d4d8; overflow-wrap: anywhere; }
+.pipeline-response { white-space: pre-wrap; }
+.pipeline-response .k { color: var(--accent-2); }
+.pipeline-response .mut { color: var(--muted-2); }
+.pipeline-response .cursor { display: inline-block; width: 7px; height: 1.05em; background: var(--accent-2); vertical-align: text-bottom; animation: blink 1s steps(2) infinite; }
+.log-line { display: grid; grid-template-columns: 12ch 1fr; gap: 0.8rem; animation: log-in 260ms var(--ease-out); }
+.log-tag { color: var(--muted-2); }
+.is-edge .log-tag { color: var(--accent-2); }
+.log-line.is-ok, .is-ok .log-tag { color: var(--pass); }
+.log-line.is-bad, .is-bad .log-tag { color: #f87171; }
+@keyframes log-in { from { opacity: 0; transform: translateY(5px); } }
+.pipeline-why { margin-top: 1.2rem; font-size: 0.93rem; color: #d4d4d8; max-width: 78ch; }
+
+.code-modal { width: min(820px, 92vw); max-height: 88svh; overflow-y: auto; }
+.code-modal[open] { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.6rem 1.8rem 1.8rem; }
+.code-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-right: 3rem; }
+.code-tabs [aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.code-file { margin-top: 0.4rem; color: var(--muted-2); font-size: 0.74rem; }
+.code-modal p { color: #d4d4d8; font-size: 0.95rem; max-width: 68ch; }
+.code-block { height: min(33em, 54svh); padding: 1.1rem 0; overflow: auto; background: #0d0d10; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.78rem; line-height: 1.8; color: #d4d4d8; }
+.source-line { display: block; width: max-content; min-width: 100%; padding: 0 1.2rem; }
+.is-culprit { background: rgba(248, 113, 113, 0.12); box-shadow: inset 2px 0 #f87171; }
+.culprit-note { color: #f87171; }
+.code-keyword { color: var(--accent-2); }
+.code-type { color: #93c5fd; }
+.code-string { color: #86efac; }
+.code-comment { color: var(--muted-2); }
 
 @media (max-width: 720px) {
-  .pipeline { margin-top: 2.6rem; padding: 1.5rem; }
-  .pipeline-log { font-size: 0.74rem; }
-  .pipeline-track { grid-template-columns: 1fr; gap: 1.1rem; margin: 1.6rem 0 1.4rem; }
-  .pipeline-track li { flex-direction: row; align-items: center; gap: 0.8rem; text-align: left; }
-  .pipeline-track li + li::before, .pipeline-track li + li::after { top: auto; bottom: 50%; left: 6px; width: 1px; height: calc(100% + 1.1rem); }
-  .pipeline-track li + li::after { transform: scaleY(0); transform-origin: top; }
-  .pipeline-track li.reached::after { transform: scaleY(1); }
-  .pipeline-name { margin-top: 0; }
-  .pipeline-sub { margin-left: auto; }
+  .pipeline { margin-top: 2.6rem; padding: 1.4rem; }
+  .pipeline-track { grid-template-columns: 1fr; margin: 1.5rem 0 0.4rem; }
+  .pipeline-track li { display: grid; grid-template-columns: 13px 1fr auto; column-gap: 0.8rem; align-items: center; text-align: left; padding-bottom: 0.9rem; }
+  .pipeline-track li:not(:last-child)::before, .pipeline-track li:not(:last-child)::after { top: 13px; left: 6px; width: 1px; height: 100%; }
+  .pipeline-track li:not(:last-child)::after { transform: scaleY(0); transform-origin: top; }
+  .pipeline-track li:has(+ .reached)::after { transform: none; }
+  .pipeline-name { margin-top: 0; justify-self: start; }
+  .pipeline-name::after { inset: 0; }
+  .pipeline-sub { display: none; }
+  .pipeline-state { margin-top: 0; }
+  .pipeline-hint { text-align: left; margin-bottom: 1.2rem; }
+  .pipeline-panes { grid-template-columns: 1fr; }
+  .pipeline-panes > div { padding: 0.8rem 0.9rem 0.9rem; }
+  .log-line { grid-template-columns: 11ch 1fr; gap: 0.6rem; }
+  .pipeline-log, .pipeline-response { font-size: 0.7rem; }
+  .code-modal[open] { padding: 1.2rem 1.1rem 1.3rem; }
+  .code-block { font-size: 0.72rem; }
 }
 
 /* ============================================================

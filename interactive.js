@@ -1,8 +1,8 @@
 // ============================================================
 // Tamer Pusat — Portfolio
-// request pipeline · self-typing previews · stack filter
+// self-typing previews · stack filter
 // project details · photo viewer · copy email · language switch
-// Uses `reduceMotion` and `visit` from script.js. Shares `site` with terminal.js.
+// Uses `reduceMotion` and `visit` from script.js. Shares `site` with pipeline.js and terminal.js.
 // ============================================================
 
 const site = {
@@ -61,65 +61,6 @@ const site = {
   const { index, ratio } = JSON.parse(saved);
   const section = sections[index];
   if (section) window.scrollTo({ top: section.offsetTop + ratio * section.offsetHeight, behavior: "instant" });
-})();
-
-/* ---------- Request pipeline ---------- */
-(function pipeline() {
-  const root = document.getElementById("pipeline");
-  if (!root) return;
-  const steps = Array.from(root.querySelectorAll("li"));
-  const log = root.querySelector(".pipeline-log");
-  const status = root.querySelector("[role=status]");
-  let run = 0;
-
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion ? 0 : ms));
-
-  async function send(broken, announce) {
-    const current = ++run;
-    const stale = () => current !== run;
-    root.classList.remove("ok", "bad");
-    steps.forEach((s) => s.classList.remove("reached", "answered", "failed"));
-    status.textContent = "";
-    await wait(120);
-
-    let last = steps.length - 1;
-    for (let i = 0; i <= last; i++) {
-      if (stale()) return;
-      const failed = broken && steps[i].dataset.fail;
-      steps[i].classList.add("reached");
-      log.textContent = `→ ${steps[i].dataset.log}`;
-      if (failed) {
-        steps[i].classList.add("failed");
-        log.textContent = `✕ ${steps[i].dataset.fail}`;
-        last = i;
-      }
-      await wait(failed ? 1100 : 520);
-    }
-
-    root.classList.add(broken ? "bad" : "ok");
-    for (let i = last; i >= 0; i--) {
-      if (stale()) return;
-      steps[i].classList.add("answered");
-      if (!broken && steps[i].dataset.log === "BEGIN") log.textContent = "← COMMIT";
-      await wait(170);
-    }
-    if (stale()) return;
-    const result = broken ? root.dataset.bad : root.dataset.ok;
-    log.textContent = `← ${result}`;
-    if (announce) status.textContent = result;
-  }
-
-  root.querySelectorAll("[data-request]").forEach((button) =>
-    button.addEventListener("click", () => send(button.dataset.request === "broken", true))
-  );
-
-  // Plays once by itself, when it comes into view
-  const io = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    io.disconnect();
-    if (run === 0) send(false, false);
-  }, { threshold: 0.6 });
-  io.observe(root);
 })();
 
 /* ---------- Project details ---------- */

@@ -180,22 +180,33 @@
         </aside>
       </div>
       <div class="container">
-        <div class="pipeline reveal" id="pipeline" data-idle="Waiting for a request" data-ok="201 Created · saved" data-bad="400 Bad Request · handler never ran">
+        <div class="pipeline reveal" id="pipeline">
           <div class="pipeline-head">
             <h3>What one request goes through</h3>
             <div class="pipeline-actions">
               <button class="pill-btn" type="button" data-request="valid">Valid request</button>
-              <button class="pill-btn" type="button" data-request="broken">Broken request</button>
+              <button class="pill-btn" type="button" data-request="invalid">Random failure</button>
             </div>
           </div>
           <ol class="pipeline-track">
-            <li data-log="POST /api/orders"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">API</span><span class="pipeline-sub mono">REST endpoint</span></li>
-            <li data-log="every rule passed" data-fail="quantity must be greater than 0"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Validation</span><span class="pipeline-sub mono">FluentValidation</span></li>
-            <li data-log="BEGIN"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Transaction</span><span class="pipeline-sub mono">Pipeline behavior</span></li>
-            <li data-log="CreateOrderHandler"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">Handler</span><span class="pipeline-sub mono">MediatR</span></li>
-            <li data-log="INSERT INTO orders …"><span class="pipeline-dot" aria-hidden="true"></span><span class="pipeline-name">PostgreSQL</span><span class="pipeline-sub mono">Dapper</span></li>
+            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">API</button><span class="pipeline-sub mono">REST endpoint</span><span class="pipeline-state mono"></span></li>
+            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Validation</button><span class="pipeline-sub mono">FluentValidation</span><span class="pipeline-state mono"></span></li>
+            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Transaction</button><span class="pipeline-sub mono">Pipeline behavior</span><span class="pipeline-state mono"></span></li>
+            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">Handler</button><span class="pipeline-sub mono">MediatR</span><span class="pipeline-state mono"></span></li>
+            <li><span class="pipeline-dot" aria-hidden="true"></span><button class="pipeline-name" type="button">PostgreSQL</button><span class="pipeline-sub mono">Dapper</span><span class="pipeline-state mono"></span></li>
           </ol>
-          <p class="pipeline-log mono" aria-hidden="true">Waiting for a request</p>
+          <p class="pipeline-hint">Click a step to see its code. This is a simulation with sample data.</p>
+          <div class="pipeline-panes">
+            <div>
+              <p class="pane-title mono">log</p>
+              <div class="pipeline-log mono"></div>
+            </div>
+            <div>
+              <p class="pane-title mono">response <span class="pipeline-status"></span></p>
+              <pre class="pipeline-response mono"></pre>
+            </div>
+          </div>
+          <p class="pipeline-why"></p>
           <p class="sr-only" role="status"></p>
         </div>
       </div>
@@ -639,6 +650,7 @@ Continuous Learner
 
   <script src="script.js?v=2"></script>
   <script src="interactive.js?v=1"></script>
+  <script src="pipeline.js?v=1"></script>
   <script src="terminal.js?v=1"></script>
 </body>
 </html>
