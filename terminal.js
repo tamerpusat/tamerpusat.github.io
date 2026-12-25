@@ -24,9 +24,9 @@
         cv: "CV yeni sekmede açılıyor.",
         hire: "İzin verildi ✓  Hemen yazın:",
         denied: "Bunun için yetkiniz yok. Şunu deneyin:",
-        summary: "30 saniyelik özet", about: "ben kimim", projects: "projeler", open: "projenin detayları", stack: "kullandığım araçlar",
-        experience: "nerede çalıştım", contact: "bana ulaşın", cvHelp: "CV'yi aç", lang: "switch to English",
-        test: "siteyi test et", testing: "Testler başlıyor…", clear: "ekranı temizle", exit: "terminali kapat",
+        summary: "30 saniyelik özet", projects: "projeler", stack: "kullandığım araçlar",
+        experience: "nerede çalıştım", contact: "bana ulaşın", cvHelp: "CV'yi aç",
+        testing: "Testler başlıyor…", clear: "ekranı temizle",
       }
     : {
         placeholder: "type help and press Enter",
@@ -40,9 +40,9 @@
         cv: "Opening the CV in a new tab.",
         hire: "Permission granted ✓  Write to:",
         denied: "You are not allowed to do that. Try:",
-        summary: "me in 30 seconds", about: "who I am", projects: "what I have built", open: "details of a project", stack: "tools I build with",
-        experience: "where I have worked", contact: "how to reach me", cvHelp: "open my CV", lang: "Türkçeye geç",
-        test: "test this site", testing: "Starting the tests…", clear: "clear the screen", exit: "close the terminal",
+        summary: "me in 30 seconds", projects: "what I have built", stack: "tools I build with",
+        experience: "where I have worked", contact: "how to reach me", cvHelp: "open my CV",
+        testing: "Starting the tests…", clear: "clear the screen",
       };
 
   const aliases = {
@@ -92,11 +92,9 @@
     const commands = {
       help() {
         for (const [name, about] of [
-          ["summary", text.summary], ["about", text.about], ["projects", text.projects], ["stack", text.stack], ["experience", text.experience],
-          ["contact", text.contact], ["cv", text.cvHelp], ["test", text.test], ["lang", text.lang], ["clear", text.clear],
+          ["summary", text.summary], ["projects", text.projects], ["stack", text.stack], ["experience", text.experience],
+          ["contact", text.contact], ["cv", text.cvHelp], ["clear", text.clear],
         ]) print(command(name), span(about));
-        print(command("open 1"), span(text.open));
-        if (modal) print(command("exit"), span(text.exit));
       },
       summary() {
         modal?.close();
@@ -209,11 +207,7 @@
       }
     });
 
-    const chips = document.createElement("div");
-    chips.className = "term-chips";
-    chips.append(...["help", "projects", "stack", "contact"].map((name) => command(name, name, "pill-btn")));
-
-    screen.after(form, chips);
+    screen.after(form);
     root.addEventListener("click", (e) => {
       if (!e.target.closest("button, a") && window.getSelection().isCollapsed) input.focus({ preventScroll: true });
     });

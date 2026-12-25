@@ -191,6 +191,8 @@
           </ol>
         </aside>
       </div>
+      <!-- Switched off: the box that shows how a request runs through the pipeline.
+           To bring it back, remove this comment and the one around its scripts at the end of the page.
       <div class="container">
         <div class="pipeline reveal" id="pipeline">
           <div class="view-tabs">
@@ -243,6 +245,7 @@
           </div>
         </div>
       </div>
+      -->
     <a class="scroll-next mono" href="#stack" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
 
@@ -468,7 +471,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
           <article class="project-card spot reveal" data-tech="Git">
             <div class="project-media project-media--code" aria-hidden="true">
               <pre><code><span class="mut"># html · css · javascript</span>
-<span class="add">✓ 6 scenarios passed</span>
+<span class="add">✓ tests passed</span>
 <span class="mut">$ git push origin main</span>
 <span class="k">→ GitHub Pages</span> <span class="pass">deployed ✓</span></code></pre>
             </div>
@@ -493,7 +496,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <dl class="detail-facts">
                 <div><dt class="mono">Problem</dt><dd>A place of my own that shows how I work, in Turkish and English.</dd></div>
                 <div><dt class="mono">My part</dt><dd>Design, text and code are all mine.</dd></div>
-                <div><dt class="mono">How it is built</dt><dd>Plain HTML, CSS and JavaScript without any framework or library. The terminal, the request animation and this window are part of it. Try <kbd class="mono">Ctrl K</kbd>.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>Plain HTML, CSS and JavaScript without any framework or library. The terminal, the tests and this window are part of it. Try <kbd class="mono">Ctrl K</kbd>.</dd></div>
               </dl>
             </template>
           </article>
@@ -589,35 +592,6 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
           </li>
         </ol>
       </div>
-    <a class="scroll-next mono" href="#tests" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-    </section>
-
-    <!-- ============ TESTS ============ -->
-
-    <section id="tests" class="section" aria-labelledby="tests-h">
-      <div class="container">
-        <p class="eyebrow reveal">// tests</p>
-        <h2 id="tests-h" class="reveal">This site tests itself.</h2>
-        <p class="tests-lead reveal">The scenarios run in a real copy of the site, right in front of you. To be sure, break the site and watch the tests catch it.</p>
-        <div class="runner reveal" id="runner">
-          <div class="runner-head">
-            <button class="pill-btn" type="button" data-run="clean">Run the tests</button>
-            <button class="pill-btn" type="button" data-run="broken">Break it and test</button>
-            <button class="pill-btn" type="button" data-stop hidden>Stop</button>
-            <span class="runner-note mono">6 scenarios, about 30 seconds</span>
-          </div>
-          <div class="runner-body" hidden>
-            <ol class="runner-list"></ol>
-            <div class="runner-stage">
-              <div class="term-bar"><span></span><span></span><span></span><p class="runner-address mono">tamerpusat.com/</p><p class="runner-time mono" aria-hidden="true"></p></div>
-              <div class="runner-screen">
-                <svg class="runner-cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#09090b" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              </div>
-            </div>
-          </div>
-          <p class="runner-result" role="status"></p>
-        </div>
-      </div>
     <a class="scroll-next mono" href="#gallery" aria-label="Scroll to next section"><span>scroll</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </section>
 
@@ -686,6 +660,34 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
       </div>
     </section>
 
+    <!-- ============ TESTS ============ -->
+
+    <section id="tests" class="section" aria-labelledby="tests-h">
+      <div class="container">
+        <p class="eyebrow reveal">// tests</p>
+        <h2 id="tests-h" class="reveal">This site tests itself.</h2>
+        <p class="tests-lead reveal">The scenarios run in a real copy of the site, right in front of you. To be sure, break the site and watch the tests catch it.</p>
+        <div class="runner reveal" id="runner">
+          <div class="runner-head">
+            <button class="pill-btn" type="button" data-run="clean">Run the tests</button>
+            <button class="pill-btn" type="button" data-run="broken">Break it and test</button>
+            <button class="pill-btn" type="button" data-stop hidden>Stop</button>
+            <span class="runner-note mono">about 20 seconds</span>
+          </div>
+          <div class="runner-body" hidden>
+            <ol class="runner-list"></ol>
+            <div class="runner-stage">
+              <div class="term-bar"><span></span><span></span><span></span><p class="runner-address mono">tamerpusat.com/</p><p class="runner-time mono" aria-hidden="true"></p></div>
+              <div class="runner-screen">
+                <svg class="runner-cursor" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.4z" fill="#fff" stroke="#09090b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="runner-result" role="status"></p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============ SUMMARY ============ -->
@@ -750,8 +752,10 @@ Continuous Learner
 
   <script src="script.js?v=2"></script>
   <script src="interactive.js?v=1"></script>
+  <!-- Switched off, together with the request box
   <script src="pipeline.js?v=1"></script>
   <script src="race.js?v=1"></script>
+  -->
   <script src="terminal.js?v=1"></script>
   <script src="selftest.js?v=1"></script>
 </body>

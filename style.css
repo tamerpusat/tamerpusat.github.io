@@ -904,7 +904,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .term-open:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
 
-.footer-terminal { width: min(560px, 90vw); }
 .footer-terminal pre, .term-modal pre { max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .term-modal { width: min(640px, 92vw); border-radius: var(--radius-sm); overflow: hidden; }
 .term-modal .term-bar { height: 58px; }
@@ -924,7 +923,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .term-form input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: none; border: 0; outline: 0; caret-color: var(--accent-2); padding: 0.2rem 0; }
 .term-form input::placeholder { color: var(--muted-2); opacity: 1; }
 .term-form:focus-within { border-top-color: var(--border-hover); }
-.term-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0 1.3rem 1.1rem; }
 /* Safari on phones zooms in on anything smaller */
 @media (pointer: coarse) { .term-form input { font-size: 16px; } .term-form .prompt { display: none; } }
 

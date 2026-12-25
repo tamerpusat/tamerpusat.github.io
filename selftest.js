@@ -136,6 +136,7 @@
     },
     {
       name: ["Hatalı istek veritabanına yazmaz", "A failing request never writes to the database"],
+      needs: "#pipeline",
       steps: [
         opened,
         [WHEN, "hatalı bir istek gönderilir", "a failing request is sent", async () => {
@@ -209,7 +210,7 @@
         }],
       ],
     },
-  ];
+  ].filter(({ needs }) => !needs || one(needs)); // Parts of the page can be switched off
 
   // Real defects, put into the copy on purpose to see whether the scenarios notice them
   const FAULTS = {
