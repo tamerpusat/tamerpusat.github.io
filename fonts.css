@@ -1,0 +1,25 @@
+/* Inter and JetBrains Mono come from this site and not from Google Fonts. That saves a connection to somebody
+   else before the first text can appear. The "latin" files are the ones Google serves. The "turkish" files are
+   its extended ones, reduced to the letters U+0100 to U+017F and the lira sign.
+   Both are under the SIL Open Font License, which is in assets/fonts. */
+
+@font-face {
+  font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("assets/fonts/inter-turkish.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+20BA;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-weight: 400 800; font-display: swap;
+  src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-weight: 400 800; font-display: swap;
+  src: url("assets/fonts/jetbrains-mono-turkish.woff2") format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-017F, U+20BA;
+}

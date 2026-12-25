@@ -35,13 +35,16 @@
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
   <link rel="stylesheet" href="style.css?v=2" />
   <script>
-    // Before the first paint, so that the intro does not flash when it has already been seen
-    // (or when somebody follows a link straight to the summary)
+    // Before the first paint. "js" hides what script.js is going to reveal.
+    // If script.js never arrives, the page shows everything instead of waiting for it.
+    document.documentElement.classList.add("js");
+    setTimeout(() => { if (!window.siteStarted) document.documentElement.classList.remove("js"); }, 4000);
+    // No intro for those who have seen it, and for those who follow a link straight to the summary
     try { if (window.name === "selftest" || /^#(ozet|summary)$/.test(location.hash) || sessionStorage.getItem("introSeen")) document.documentElement.classList.add("intro-seen"); } catch {}
   </script>
 
@@ -73,7 +76,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ INTRO TERMINAL ============ -->
-  <div class="intro" id="intro" role="presentation">
+  <div class="intro" id="intro" aria-hidden="true">
     <div class="intro-terminal">
       <div class="term-bar"><span></span><span></span><span></span><p class="mono">tamer@portfolio — zsh</p></div>
       <pre class="intro-lines mono" id="introLines"></pre>
@@ -85,8 +88,8 @@
   <header class="nav-wrap">
     <nav class="nav" id="nav" aria-label="Primary">
       <a class="brand mono" href="#top">tamer<span>.</span>pusat</a>
-      <a class="lang-toggle lang-toggle--mobile mono" href="tr.html" aria-label="Türkçe">TR</a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <a class="lang-toggle lang-toggle--mobile mono" href="tr.html" aria-label="TR, Türkçe">TR</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
@@ -96,7 +99,7 @@
         <li><a href="#experience" data-nav>Experience</a></li>
         <li><a class="nav-cta" href="#contact" data-nav>Contact</a></li>
         <li class="term-li"><button class="term-open mono" id="termOpen" type="button" aria-label="Open the terminal" title="Terminal (Ctrl+K)">&gt;_</button></li>
-        <li class="lang-li"><a class="lang-toggle mono" href="tr.html" aria-label="Türkçe">TR</a></li>
+        <li class="lang-li"><a class="lang-toggle mono" href="tr.html" aria-label="TR, Türkçe">TR</a></li>
       </ul>
     </nav>
   </header>
@@ -126,7 +129,7 @@
             turning complex ideas into scalable, maintainable software.
           </p>
           <div class="btn-row reveal d-4">
-            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-primary" href="#projects">View projects</a>
             <a class="btn btn-ghost" href="cv/" target="_blank" rel="noopener">
               Download CV
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 19h16"/></svg>
@@ -163,19 +166,22 @@
           <p class="eyebrow reveal">// about</p>
           <h2 id="about-h" class="reveal">From request<br />to response.</h2>
           <p class="reveal lead">
-            I graduated in Software Engineering (100% English) from Izmir University of Economics, with a strong technical foundation in Java, C++, C#, databases and software testing. During my degree I completed an R&amp;D internship at Havelsan Teknoloji Radar, one of Türkiye’s leading defence and aerospace technology companies, where I researched SNMP protocols and was part of a team building software for security systems. Today I work as a Full-Stack Developer at Türksat Uydu Haberleşme, one of the organizations managing Türkiye’s critical digital infrastructure, building scalable enterprise web applications and RESTful APIs and working in Docker and Docker Compose based development environments.
+            I am a Full-Stack Developer in R&amp;D at TÜRKSAT, where I build enterprise web applications and RESTful APIs. I am moving legacy PHP screens to a modern .NET architecture, and I wrote the end-to-end test automation for the migrated services.
+          </p>
+          <p class="reveal">
+            I graduated in Software Engineering (100% English) from Izmir University of Economics. During my degree I completed an R&amp;D internship at HAVELSAN Teknoloji Radar, where I researched SNMP protocols. I have a solid foundation in Java, C++, C#, databases and software testing.
           </p>
         </div>
         <aside class="about-timeline reveal" aria-label="Career path">
           <ol class="tl-list">
             <li class="tl-node">
               <span class="tl-year mono">2025–present</span>
-              <span class="tl-title">Türksat Uydu Haberleşme</span>
+              <span class="tl-title">TÜRKSAT Uydu Haberleşme</span>
               <span class="tl-sub">Full-Stack Developer · Web Services &amp; APIs</span>
             </li>
             <li class="tl-node">
               <span class="tl-year mono">2019</span>
-              <span class="tl-title">Havelsan Teknoloji Radar</span>
+              <span class="tl-title">HAVELSAN Teknoloji Radar</span>
               <span class="tl-sub">R&amp;D Intern</span>
             </li>
             <li class="tl-node">
@@ -355,13 +361,13 @@
                 <h3>KODSIS CRM Modernization</h3>
                 <span class="tag-private mono">Enterprise</span>
               </div>
-              <p>Renewing TÜRKSAT's legacy PHP KODSIS CRM — re-platforming the old modules and screens onto a modern .NET architecture with Clean Architecture and CQRS via MediatR, and rebuilding the interfaces with HTML, CSS and JavaScript.</p>
+              <p>Renewing TÜRKSAT’s legacy PHP KODSIS CRM — re-platforming the old modules and screens onto a modern .NET architecture with Clean Architecture and CQRS via MediatR, and rebuilding the interfaces with HTML, CSS and JavaScript.</p>
               <ul class="badges" aria-label="Technologies">
                 <li>.NET</li><li>Docker</li><li>C#</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
               </ul>
               <p class="project-meta mono">TÜRKSAT R&amp;D · private repository</p>
               <div class="project-actions">
-                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <button class="project-link project-open" type="button" aria-label="Details: KODSIS CRM Modernization">Details <span class="arrow" aria-hidden="true">→</span></button>
               </div>
             </div>
             <template class="project-detail">
@@ -380,7 +386,7 @@
 <span class="mut">GET</span> /api/assets        <span class="pass">200 OK</span>
 [ platforms · k8s apps · vms ]
 
-<span class="k">analysis</span> + <span class="k">development</span> <span class="pass">✓</span></code></pre>
+<span class="k">analysis</span> + <span class="k">requirements</span> <span class="pass">✓</span></code></pre>
             </div>
             <div class="project-body">
               <div class="project-head">
@@ -393,7 +399,7 @@
               </ul>
               <p class="project-meta mono">TÜRKSAT R&amp;D · private repository</p>
               <div class="project-actions">
-                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <button class="project-link project-open" type="button" aria-label="Details: KODSIS Inventory Platform">Details <span class="arrow" aria-hidden="true">→</span></button>
               </div>
             </div>
             <template class="project-detail">
@@ -424,7 +430,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               </ul>
               <p class="project-meta mono">TÜRKSAT R&amp;D · private repository</p>
               <div class="project-actions">
-                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <button class="project-link project-open" type="button" aria-label="Details: Test Automation Bundle">Details <span class="arrow" aria-hidden="true">→</span></button>
               </div>
             </div>
             <template class="project-detail">
@@ -449,13 +455,13 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <h3>IP Camera Discovery</h3>
                 <span class="tag-private mono">R&amp;D</span>
               </div>
-              <p>A Windows desktop application for IP-camera discovery: when a camera is connected to the network over Ethernet, the app scans the local subnet, detects it, and reads its details (IP, name, model) over SNMP — listing it in a Windows Forms UI. Built during my R&amp;D internship at Havelsan.</p>
+              <p>A Windows desktop application for IP-camera discovery: when a camera is connected to the network over Ethernet, the app scans the local subnet, detects it, and reads its details (IP, name, model) over SNMP — listing it in a Windows Forms UI. Built during my R&amp;D internship at HAVELSAN.</p>
               <ul class="badges" aria-label="Technologies">
                 <li>C#</li><li>.NET</li><li>Windows Forms</li><li>SNMP</li>
               </ul>
-              <p class="project-meta mono">Havelsan R&amp;D · private repository</p>
+              <p class="project-meta mono">HAVELSAN R&amp;D · private repository</p>
               <div class="project-actions">
-                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <button class="project-link project-open" type="button" aria-label="Details: IP Camera Discovery">Details <span class="arrow" aria-hidden="true">→</span></button>
               </div>
             </div>
             <template class="project-detail">
@@ -485,8 +491,8 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li>
               </ul>
               <div class="project-actions">
-                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
-                <a class="project-link" href="https://github.com/tamerpusat/tamerpusat.github.io" target="_blank" rel="noopener">
+                <button class="project-link project-open" type="button" aria-label="Details: Personal Portfolio">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="project-link" href="https://github.com/tamerpusat/tamerpusat.github.io" target="_blank" rel="noopener" aria-label="View on GitHub: Personal Portfolio">
                   View on GitHub <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </div>
@@ -496,7 +502,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <dl class="detail-facts">
                 <div><dt class="mono">Problem</dt><dd>A place of my own that shows how I work, in Turkish and English.</dd></div>
                 <div><dt class="mono">My part</dt><dd>Design, text and code are all mine.</dd></div>
-                <div><dt class="mono">How it is built</dt><dd>Plain HTML, CSS and JavaScript without any framework or library. The terminal, the tests and this window are part of it. Try <kbd class="mono">Ctrl K</kbd>.</dd></div>
+                <div><dt class="mono">How it is built</dt><dd>Plain HTML, CSS and JavaScript without any framework or library. The terminal, the tests and this window are part of it. <span class="keyboard-only">Try <kbd class="mono">Ctrl K</kbd>.</span></dd></div>
               </dl>
             </template>
           </article>
@@ -517,8 +523,8 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <li>Java</li><li>Swing</li><li>SQL</li>
               </ul>
               <div class="project-actions">
-                <button class="project-link project-open" type="button">Details <span class="arrow" aria-hidden="true">→</span></button>
-                <a class="project-link" href="https://github.com/tamerpusat/Online-Cargo-Project" target="_blank" rel="noopener">
+                <button class="project-link project-open" type="button" aria-label="Details: Online Cargo Tracking System">Details <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="project-link" href="https://github.com/tamerpusat/Online-Cargo-Project" target="_blank" rel="noopener" aria-label="View on GitHub: Online Cargo Tracking System">
                   View on GitHub <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </div>
@@ -543,7 +549,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 <section id="experience" class="section" aria-labelledby="xp-h">
       <div class="container">
         <p class="eyebrow reveal">// experience</p>
-        <h2 id="xp-h" class="reveal">Where I've built.</h2>
+        <h2 id="xp-h" class="reveal">Where I’ve worked.</h2>
         <ol class="xp-timeline spotlight-grid">
           <li class="xp-item reveal">
             <div class="xp-dot" aria-hidden="true"></div>
@@ -554,7 +560,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               </div>
               <p class="xp-org">TÜRKSAT Uydu Haberleşme Kablo TV ve İşletme A.Ş. · Ankara</p>
               <p>
-                Building enterprise backend services at Türksat Uydu Haberleşme, one of the organizations managing Türkiye’s critical digital infrastructure, designing clean, layered architectures with SOLID principles, CQRS via MediatR, Dependency Injection and Repository Pattern. Using Docker and Docker Compose in development environments, building RESTful APIs with Dapper and PostgreSQL for reliable data access. Working across the full stack, from database schema and domain logic to the API surface and the interfaces that consume it, with a focus on maintainable, well-tested and scalable code.
+                Building enterprise backend services at TÜRKSAT Uydu Haberleşme, one of the organizations managing Türkiye’s critical digital infrastructure, designing clean, layered architectures with SOLID principles, CQRS via MediatR, Dependency Injection and Repository Pattern. Using Docker and Docker Compose in development environments, building RESTful APIs with Dapper and PostgreSQL for reliable data access. Working across the full stack, from database schema and domain logic to the API surface and the interfaces that consume it, with a focus on maintainable, well-tested and scalable code.
               </p>
             </div>
           </li>
@@ -565,9 +571,9 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
                 <h3>R&amp;D Software Engineering Intern</h3>
                 <span class="badge-past mono">2019</span>
               </div>
-              <p class="xp-org">Havelsan Teknoloji Radar A.Ş. · Ankara</p>
+              <p class="xp-org">HAVELSAN Teknoloji Radar A.Ş. · Ankara</p>
               <p>
-                Completed my R&amp;D internship at Havelsan Teknoloji Radar, one of Türkiye's leading
+                Completed my R&amp;D internship at HAVELSAN Teknoloji Radar, one of Türkiye’s leading
                 defence and aerospace companies. Researching SNMP protocols, I was part of a team
                 building software solutions for security systems with .NET, MIB Browser,
                 Wireshark and Git. Working alongside experienced engineers, I contributed to the quality
@@ -624,7 +630,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
       <div class="container">
         <p class="eyebrow reveal">// tests</p>
         <h2 id="tests-h" class="reveal">This site tests itself.</h2>
-        <p class="tests-lead reveal">The scenarios run in a real copy of the site, right in front of you. To be sure, break the site and watch the tests catch it.</p>
+        <p class="tests-lead reveal">The scenarios run in a real copy of the site, right in front of you. Not convinced? Break the site and watch the tests catch it.</p>
         <div class="runner reveal" id="runner">
           <div class="runner-head">
             <button class="pill-btn" type="button" data-run="clean">Run the tests</button>
@@ -652,10 +658,10 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
 <section id="contact" class="section section--contact" aria-labelledby="contact-h">
       <div class="container">
         <p class="eyebrow reveal">// contact</p>
-        <h2 id="contact-h" class="reveal contact-title">Let's build something<br />together.</h2>
+        <h2 id="contact-h" class="reveal contact-title">Let’s build something<br />together.</h2>
         <p class="contact-lead reveal">
-          Whether you're looking for a Full-Stack Developer, a backend engineer for your APIs,
-          or simply want to discuss technology — I'd love to hear from you.
+          Whether you’re looking for a full-stack developer, a backend engineer for your APIs,
+          or simply want to discuss technology — I’d love to hear from you.
         </p>
         <div class="contact-grid spotlight-grid" id="contactGrid">
           <div class="contact-cell reveal">
@@ -663,18 +669,18 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
               <span class="contact-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
               </span>
-              <h3>Send Email</h3>
-              <p>Let's talk.</p>
+              <h3>Send email</h3>
+              <p>Let’s talk.</p>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Copied ✓" aria-label="Copy the email address">contact@tamerpusat.com</button>
+            <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Copied ✓" aria-label="Copy contact@tamerpusat.com">contact@tamerpusat.com</button>
           </div>
           <a class="contact-card spot reveal" href="https://www.linkedin.com/in/tamerpusat/" target="_blank" rel="noopener">
             <span class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.1h4.56V23H.22V8.1zM8.34 8.1h4.37v2.03h.06c.61-1.15 2.1-2.36 4.32-2.36 4.62 0 5.47 3.04 5.47 7v8.23h-4.55v-7.3c0-1.74-.03-3.98-2.42-3.98-2.43 0-2.8 1.9-2.8 3.86V23H8.34V8.1z"/></svg>
             </span>
             <h3>LinkedIn</h3>
-            <p>Let's connect.</p>
+            <p>Let’s connect.</p>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
           <a class="contact-card spot reveal" href="https://github.com/tamerpusat" target="_blank" rel="noopener">
@@ -694,7 +700,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
   <!-- ============ SUMMARY ============ -->
   <dialog class="modal summary-modal" id="summary" aria-labelledby="summary-h">
     <div class="summary-head">
-      <img src="assets/pp.webp" alt="" width="72" height="72" loading="lazy" />
+      <img src="assets/pp.webp" alt="" width="72" height="72" />
       <div>
         <h2 id="summary-h">Tamer Pusat</h2>
         <p>Full-Stack Developer · TÜRKSAT R&amp;D, Ankara</p>
@@ -707,8 +713,8 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
         <dl>
             <div><dt>Backend</dt><dd>.NET, C#, Clean Architecture, CQRS/MediatR, Dapper, PostgreSQL</dd></div>
             <div><dt>Test automation</dt><dd>Java, Selenium, Cucumber, TestNG, Rest Assured</dd></div>
-            <div><dt>Interfaces</dt><dd>HTML, CSS, JavaScript</dd></div>
-            <div><dt>Experience</dt><dd>TÜRKSAT since 2025, R&amp;D internship at Havelsan in 2019</dd></div>
+            <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Experience</dt><dd>TÜRKSAT since 2025, R&amp;D internship at HAVELSAN in 2019</dd></div>
             <div><dt>Education</dt><dd>Software Engineering, Izmir University of Economics (100% English)</dd></div>
             <div><dt>Languages</dt><dd>Turkish (native), English (C2)</dd></div>
         </dl>
@@ -725,7 +731,7 @@ data bundle → <span class="pass">seeded ✓</span></code></pre>
     <div class="summary-actions">
       <a class="btn btn-primary" href="cv/" target="_blank" rel="noopener">Open the CV</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/tamerpusat/" target="_blank" rel="noopener">LinkedIn</a>
-      <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Copied ✓" aria-label="Copy the email address">contact@tamerpusat.com</button>
+      <button class="copy-btn mono" type="button" data-copy="contact@tamerpusat.com" data-copied="Copied ✓" aria-label="Copy contact@tamerpusat.com">contact@tamerpusat.com</button>
     </div>
   </dialog>
 
@@ -747,13 +753,14 @@ Continuous Learner
 <span class="pass">Process finished successfully ✓</span></code></pre>
       </div>
 
-      <p class="footer-copy mono">© <span id="year"></span> Tamer Pusat · Built from scratch</p>
+      <p class="footer-copy mono">© <span id="year">2026</span> Tamer Pusat · Built from scratch</p>
     </div>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=2" onerror="document.documentElement.classList.remove('js')"></script>
   <script src="interactive.js?v=1"></script>
   <!-- Switched off, together with the request box
+  <link rel="stylesheet" href="pipeline.css" />
   <script src="pipeline.js?v=1"></script>
   <script src="race.js?v=1"></script>
   -->

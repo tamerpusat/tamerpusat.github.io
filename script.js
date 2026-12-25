@@ -30,7 +30,7 @@ const visit = {
   };
 
   // Skip for reduced motion or repeat visits in the same session
-  if (reduceMotion || document.documentElement.classList.contains("intro-seen")) {
+  if (reduceMotion || getComputedStyle(overlay).display === "none") {
     overlay.remove();
     return;
   }
@@ -109,26 +109,33 @@ navToggle.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
   navToggle.setAttribute("aria-expanded", String(open));
 });
-navLinks.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
-  })
-);
+const closeMenu = () => {
+  navLinks.classList.remove("open");
+  navToggle.setAttribute("aria-expanded", "false");
+};
+navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !navLinks.classList.contains("open")) return;
+  closeMenu();
+  navToggle.focus();
+});
 
 /* ---------- Active section in nav (scroll-position based) ---------- */
 const navSections = Array.from(document.querySelectorAll(".nav-links a[data-nav]"))
   .map((link) => ({ link, sec: document.getElementById(link.getAttribute("href").slice(1)) }))
   .filter((x) => x.sec);
 
+const allSections = Array.from(document.querySelectorAll("main > section"));
+
 function updateActiveNav() {
   const y = window.scrollY + window.innerHeight * 0.35;
-  let current = null;
-  for (const { link, sec } of navSections) {
-    if (sec.offsetTop <= y) current = link;
+  let here = null;
+  for (const sec of allSections) {
+    if (sec.offsetTop <= y) here = sec;
   }
-  navSections.forEach(({ link }) => {
-    const on = link === current;
+  // Sections without a link of their own, such as the photos, highlight nothing
+  navSections.forEach(({ link, sec }) => {
+    const on = sec === here;
     link.classList.toggle("active", on);
     if (on) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -215,3 +222,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
     document.addEventListener("DOMContentLoaded", initCueChain);
   else initCueChain();
 })();
+
+// Tells the script in the head that everything above has worked. If this comes too late, the page has
+// already been shown without waiting. Then only the buttons are missing.
+window.siteStarted = true;
+if (!document.documentElement.classList.contains("js")) document.documentElement.classList.add("js", "late");

@@ -13,7 +13,7 @@
 
   const text = turkish
     ? {
-        placeholder: "help yazıp Enter'a basın",
+        placeholder: "help yazıp Enter’a basın",
         input: "Komut",
         title: "Terminal",
         welcome: "Merhaba! Ne yapabileceğinizi görmek için help yazın.",
@@ -25,7 +25,7 @@
         hire: "İzin verildi ✓  Hemen yazın:",
         denied: "Bunun için yetkiniz yok. Şunu deneyin:",
         summary: "30 saniyelik özet", projects: "projeler", stack: "kullandığım araçlar",
-        experience: "nerede çalıştım", contact: "bana ulaşın", cvHelp: "CV'yi aç",
+        experience: "nerede çalıştım", contact: "bana ulaşın", cvHelp: "CV’yi aç",
         testing: "Testler başlıyor…", clear: "ekranı temizle",
       }
     : {

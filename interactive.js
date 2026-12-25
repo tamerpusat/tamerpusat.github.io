@@ -10,7 +10,7 @@ const site = {
     en: {
       close: "Close", previous: "Previous photo", next: "Next photo", clear: "Show all",
       using: (tech, n) => `${n} ${n === 1 ? "project" : "projects"} with ${tech}`,
-      show: (tech, n) => `${tech}: show ${n} ${n === 1 ? "project" : "projects"}`,
+      show: (tech, n) => `${tech}: ${n} ${n === 1 ? "project" : "projects"}, show ${n === 1 ? "it" : "them"}`,
     },
     tr: {
       close: "Kapat", previous: "Önceki fotoğraf", next: "Sonraki fotoğraf", clear: "Tümünü göster",
@@ -181,6 +181,7 @@ const site = {
     const badge = document.createElement("span");
     badge.className = "tech-count mono";
     badge.textContent = count;
+    badge.setAttribute("aria-hidden", "true"); // It is part of the label
     card.append(badge);
 
     const choose = () => {
@@ -298,6 +299,8 @@ const site = {
 /* ---------- Copy the email address ---------- */
 document.querySelectorAll("[data-copy]").forEach((button) => {
   const original = button.textContent;
+  const label = button.getAttribute("aria-label");
+  button.setAttribute("aria-live", "polite");
   let timer;
   button.addEventListener("click", async () => {
     try {
@@ -308,10 +311,12 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       return;
     }
     button.textContent = button.dataset.copied;
+    button.removeAttribute("aria-label");
     button.classList.add("copied");
     clearTimeout(timer);
     timer = setTimeout(() => {
       button.textContent = original;
+      button.setAttribute("aria-label", label);
       button.classList.remove("copied");
     }, 1800);
   });

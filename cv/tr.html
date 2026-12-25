@@ -18,9 +18,10 @@
   <meta property="og:type" content="profile" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/inter-turkish.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
   <style>
     :root{
       --bg:#09090b; --surface:#111113; --border:rgba(255,255,255,.08);
@@ -40,6 +41,7 @@
       position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.035; mix-blend-mode:soft-light;
       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
+    h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     /* Top bar */
     .bar{
       position:sticky; top:0; z-index:10;
@@ -90,48 +92,52 @@
     }
     .fallback p{color:var(--muted); max-width:34ch}
     .is-mobile .doc object{display:none}
+    .is-mobile .doc{display:grid; place-content:center}
     .is-mobile .fallback{display:flex}
     footer{
       position:relative; z-index:1; text-align:center; padding:1.4rem;
-      color:var(--muted); font-family:var(--mono); font-size:.72rem; opacity:.7;
+      color:var(--muted); font-family:var(--mono); font-size:.72rem; opacity:.85;
       border-top:1px solid var(--border);
     }
     :focus-visible{outline:2px solid var(--accent-2); outline-offset:3px; border-radius:8px}
-    @media (max-width:560px){ .back-label{display:none} .brand .tag{display:none} }
+    @media (max-width:560px){ .back-label{display:none} .brand .tag{display:none} .brand .name{white-space:nowrap} .actions{gap:.45rem} .btn{padding:.6rem .85rem} .lang-sw{padding:.5rem .6rem} }
+    @media (max-width:380px){ .wide{display:none} }
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="bar">
-    <a class="brand" href="../tr.html" aria-label="Siteye dön">
+    <a class="brand" href="../tr.html" aria-label="Tamer Pusat CV, siteye dön">
       <span class="name">Tamer Pusat</span>
       <span class="tag">CV</span>
     </a>
     <div class="actions">
-      <a class="lang-sw" href="index.html" aria-label="English CV">EN</a>
+      <a class="lang-sw" href="index.html" aria-label="EN, English CV">EN</a>
       <a class="btn btn-ghost" href="../tr.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span class="back-label">Siteye dön</span>
       </a>
-      <a class="btn btn-primary" href="../assets/TAMERPUSAT_CV_TR.pdf" download="Tamer_Pusat_CV_TR.pdf">
-        PDF İndir
+      <a class="btn btn-primary" aria-label="PDF indir" href="../assets/TAMERPUSAT_CV_TR.pdf" download="Tamer_Pusat_CV_TR.pdf">
+        <span>PDF<span class="wide"> indir</span></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 19h16"/></svg>
       </a>
     </div>
   </header>
 
   <main class="viewer">
+    <h1>Tamer Pusat, CV</h1>
     <div class="doc">
       <object data="../assets/TAMERPUSAT_CV_TR.pdf#toolbar=1&navpanes=0&view=FitH" type="application/pdf" aria-label="Tamer Pusat CV (PDF)">
-        <div class="fallback">
-          <div class="doc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-          </div>
-          <p>Tarayıcınız PDF’i burada gösteremiyor. Bunun yerine açabilir veya indirebilirsiniz.</p>
-          <a class="btn btn-primary" href="../assets/TAMERPUSAT_CV_TR.pdf" target="_blank" rel="noopener">CV’yi Aç (PDF)</a>
-        </div>
+        <a href="../assets/TAMERPUSAT_CV_TR.pdf">CV’yi aç (PDF)</a>
       </object>
+      <div class="fallback">
+        <div class="doc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        </div>
+        <p>Tarayıcınız PDF’i burada gösteremiyor. Bunun yerine açabilir veya indirebilirsiniz.</p>
+        <a class="btn btn-primary" href="../assets/TAMERPUSAT_CV_TR.pdf" target="_blank" rel="noopener">CV’yi aç (PDF)</a>
+      </div>
     </div>
   </main>
 
@@ -139,8 +145,10 @@
 
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
-    // Mobile browsers rarely render embedded PDFs — show the fallback card instead.
-    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+    // Phones and tablets do not show a PDF inside a page, or only its first page. They get a card that opens it.
+    const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const tablet = navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent); // An iPad says it is a Mac
+    if (phone || tablet || navigator.pdfViewerEnabled === false) {
       document.body.classList.add("is-mobile");
     }
   </script>
