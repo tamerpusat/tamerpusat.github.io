@@ -633,7 +633,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .summary-work:hover { border-color: var(--border-hover); background: var(--accent-soft); }
 .summary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
 .summary-actions .btn { padding: 0.65rem 1.3rem; font-size: 0.9rem; }
-.summary-actions .copy-btn { position: static; margin-left: auto; }
+/* Positioned, because the larger touch area of the button would cover the whole summary otherwise */
+.summary-actions .copy-btn { position: relative; inset: auto; margin-left: auto; }
 @media (max-width: 720px) {
   .summary-modal { padding: 1.4rem 1.3rem; }
   .summary-body { grid-template-columns: 1fr; gap: 1.6rem; }
