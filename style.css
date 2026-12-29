@@ -385,7 +385,7 @@ p { color: var(--muted); }
 /* ============================================================
    About
    ============================================================ */
-.about-grid { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 4rem; align-items: start; }
+.about-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 4rem; align-items: start; }
 .about-body p:not(.eyebrow) { max-width: 60ch; margin-bottom: 1.1rem; }
 .about-body .lead { font-size: 1.1rem; color: #d4d4d8; }
 .about-photo {
@@ -404,6 +404,9 @@ p { color: var(--muted); }
 .tl-node::before { content: ""; position: absolute; left: calc(-1.4rem + 0px); top: 1rem; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
 .tl-year { color: var(--accent-2); font-size: 0.72rem; margin-bottom: 0.15rem; }
 .tl-title { color: var(--text); font-weight: 600; font-size: 0.98rem; letter-spacing: -0.01em; }
+a.tl-title { text-decoration: none; line-height: 1.45; transition: color 200ms; }
+a.tl-title::after { content: " ↗"; color: var(--accent-2); }
+a.tl-title:hover { color: var(--accent-2); }
 .tl-sub { font-size: 0.82rem; color: var(--muted); }
 
 /* ============================================================
