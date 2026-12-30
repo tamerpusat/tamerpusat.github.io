@@ -448,7 +448,7 @@ a.tl-title:hover { color: var(--accent-2); }
 }
 .tech-icon svg { width: 24px; height: 24px; }
 .tech-card:hover .tech-icon { background: var(--accent); color: #fff; box-shadow: 0 0 22px var(--accent-glow); transform: scale(1.06); }
-.stack-note { margin-top: 1.8rem; color: var(--muted); }
+.stack-note { margin-top: 1.8rem; color: var(--muted); text-wrap: balance; }
 
 /* ============================================================
    Projects
